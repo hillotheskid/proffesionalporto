@@ -5,17 +5,41 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Sejiwa Nafas Bumi — personal portfolio and networking page." />
     <title>Sejiwa Nafas Bumi — Portfolio</title>
-    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Photos in public/photos: Unsplash License. cloud engin akyurt, leaves Huijae Lee, wildflowers Anna (@annaxphiline), lighthouse James Smith, park Brett Jordan, hero-field (spare) Se. Tsuchiya. -->
   </head>
   <body>
     <header class="hero" id="top">
-      <div class="hero__texture" aria-hidden="true"></div>
-      <div class="hero__content reveal">
-        <p class="eyebrow">A personal portfolio</p>
-        <h1>Sejiwa Nafas<br />Bumi</h1>
-        <p class="hero__subtitle">A portfolio website</p>
+      <div class="hero__bar">
+        <p>Portofolio<br />Bekasi, ID</p>
+        <span class="hero__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <p>Sejiwa Nafas Bumi<br />since 2011</p>
       </div>
-      <a class="scroll-hint" href="#about" aria-label="Scroll to About Me">Scroll to explore <span>↓</span></a>
+
+      <div class="hero__type">
+        <h1><span>sejiwa</span> <span>nafas bumi.</span></h1>
+        <p class="hero__band">
+          <svg class="icon icon--sun" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="6" /><path d="M16 1v6M16 25v6M1 16h6M25 16h6M5.4 5.4l4.2 4.2M22.4 22.4l4.2 4.2M5.4 26.6l4.2-4.2M22.4 9.6l4.2-4.2" /></svg>
+          <span>A portfolio website.<br />halo, selamat datang &amp; selamat menjalani hari</span>
+          <svg class="icon icon--spark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1c1.2 8.6 6.4 13.8 15 15-8.6 1.2-13.8 6.4-15 15-1.2-8.6-6.4-13.8-15-15C9.6 14.8 14.8 9.6 16 1z" /></svg>
+        </p>
+      </div>
+
+      <figure class="hero__photo">
+        <img src="public/banner.jpg" alt="White clouds made of halftone dots in a blue sky" />
+        <figcaption class="hero__note">
+          <svg class="icon icon--arrow" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 6l20 20M26 10v16H10" /></svg>
+          <span>ngoding, main biola,<br />&amp; bikin website</span>
+        </figcaption>
+        <dl class="hero__meta">
+          <div><dt>born</dt><dd>Bekasi, 2011</dd></div>
+          <div><dt>code</dt><dd>Python · JS · HTML/CSS</dd></div>
+          <div><dt>plays</dt><dd>Violin (biola)</dd></div>
+          <div><dt>local time</dt><dd><time data-clock>--:--</time> WIB</dd></div>
+        </dl>
+      </figure>
+
+      <a class="scroll-hint" href="#about">scroll to explore <span aria-hidden="true">↓</span></a>
     </header>
 
     <main>
@@ -35,39 +59,49 @@
 
       <section class="toggle-section section" id="certificates">
         <details class="reveal-panel">
-          <summary class="reveal-button"><span>03</span> certificates &amp; achievements <b>+</b></summary>
+          <summary class="reveal-button"><span>23</span> certificates &amp; achievements <b>+</b></summary>
           <div class="certificate-grid">
           <article class="certificate-card">
             <div class="certificate-image">
-              <img src="/c1.png" alt="Certificate preview">
+              <img src="public/c1.png" alt="Certificate preview">
             </div>
 
             <div class="certificate-copy">
               <h3>my certificate working in PT INTEK in Cikunir</h3>
               <p>
-                i worked as a software engineer and an interns in PT FORTUNET (INTEK's children company)
+                i worked as a software engineer intern at PT FORTUNET, a subsidiary of INTEK.
               </p>
+              <dl class="ticket-fields">
+                <div><dt>tempat</dt><dd>Cikunir</dd></div>
+                <div><dt>peran</dt><dd>Software engineer intern</dd></div>
+              </dl>
 
-              <a class="text-link" href="/techy.pdf" download>
+              <a class="text-link" href="public/techy.pdf" download>
                 Download Certificate PDF ↗
               </a>
             </div>
+            <div class="certificate-stub" aria-hidden="true"><span>admit one · no. 01</span></div>
           </article>
           <article class="certificate-card">
             <div class="certificate-image">
-              <img src="/c2.png" alt="Certificate preview">
+              <img src="public/c2.png" alt="Certificate preview">
             </div>
 
             <div class="certificate-copy">
-              <h3>my cerficiate of playing in TIM.</h3>
+              <h3>my certificate of playing in TIM.</h3>
               <p>
-                played as on of the violinist.
+                played as one of the violinists.
               </p>
+              <dl class="ticket-fields">
+                <div><dt>tanggal</dt><dd>4 Mei 2025</dd></div>
+                <div><dt>tempat</dt><dd>Teater Kecil, TIM</dd></div>
+              </dl>
 
-              <a class="text-link" href="/concert.pdf" download>
+              <a class="text-link" href="public/concert.pdf" download>
                 Download Certificate PDF ↗
               </a>
             </div>
+            <div class="certificate-stub" aria-hidden="true"><span>admit one · no. 02</span></div>
           </article>
           </div>
         </details>
@@ -79,7 +113,7 @@
           <div class="image-placeholder image-placeholder--forest"></div>
         </div>
         <div class="skills__copy reveal">
-          <div class="section-heading section-heading--right"><span>02</span><h2>What I can do</h2></div>
+          <div class="section-heading section-heading--right"><span>03</span><h2>What I can do</h2></div>
           <p class="lead">That maybe interest you.</p>
           <p>
           Saya memiliki pengalaman sekitar <strong>4 tahun dalam pemrograman
@@ -115,32 +149,87 @@
       <section class="toggle-section section" id="services">
         <details class="reveal-panel">
           <summary class="reveal-button">
-            <span>04</span> services & offerings <b>+</b>
+            <span>03</span> services & offerings <b>+</b>
           </summary>
 
           <div class="services-grid">
-            <article>
+            <article class="offer offer--web">
               <span>01</span>
               <h3>need a website?</h3>
-              <p>
-                Saya membantu Anda membuat website sederhana yang fungsional dan sesuai kebutuhan, mulai dari landing page, portofolio profesional, hingga katalog produk untuk UMKM. Harga pembuatan mulai dari Rp75.000. 
-                Biaya domain, hosting, dan publikasi website agar dapat diakses secara online dihitung terpisah sesuai kebutuhan.
-                Fitur dan biaya proyek akan disepakati terlebih dahulu sebelum pengerjaan dimulai.
-              </p>
+              <p class="offer__pitch">Pilih paket sesuai kebutuhan. Harga di bawah adalah biaya jasa; domain &amp; hosting dibayar terpisah.</p>
+
+              <div class="tiers">
+                <div class="option tier">
+                  <h4>Portofolio / Landing</h4>
+                  <p class="offer__price"><small>biaya jasa</small><strong>Rp250–500rb</strong></p>
+                  <ul class="offer__list">
+                    <li>1–3 halaman statis</li>
+                    <li>Rapi di HP &amp; laptop</li>
+                    <li>Kontak lewat WhatsApp</li>
+                    <li>Bisa di-hosting gratis, cukup bayar domain</li>
+                  </ul>
+                  <a class="offer__pick" href="https://wa.me/6287748240991?text=Halo%2C%20saya%20tertarik%20dengan%20paket%20website%20Portofolio%20%2F%20Landing." target="_blank" rel="noopener">Pilih paket ini <span aria-hidden="true">→</span></a>
+                </div>
+
+                <div class="option tier">
+                  <h4>Company profile / Katalog UMKM</h4>
+                  <p class="offer__price"><small>biaya jasa</small><strong>Rp500rb–1,5jt</strong></p>
+                  <ul class="offer__list">
+                    <li>4–8 halaman</li>
+                    <li>Katalog produk</li>
+                    <li>Form kontak</li>
+                    <li>SEO dasar</li>
+                  </ul>
+                  <a class="offer__pick" href="https://wa.me/6287748240991?text=Halo%2C%20saya%20tertarik%20dengan%20paket%20website%20Company%20Profile%20%2F%20Katalog%20UMKM." target="_blank" rel="noopener">Pilih paket ini <span aria-hidden="true">→</span></a>
+                </div>
+
+                <div class="option tier">
+                  <h4>Web app</h4>
+                  <p class="offer__price"><small>biaya jasa</small><strong>Rp1,5–5jt+</strong></p>
+                  <ul class="offer__list">
+                    <li>Database &amp; login</li>
+                    <li>Panel admin untuk ubah konten</li>
+                    <li>Fitur pesanan atau booking</li>
+                    <li>Harga mengikuti jumlah fitur</li>
+                  </ul>
+                  <a class="offer__pick" href="https://wa.me/6287748240991?text=Halo%2C%20saya%20tertarik%20dengan%20paket%20Web%20App." target="_blank" rel="noopener">Pilih paket ini <span aria-hidden="true">→</span></a>
+                </div>
+              </div>
+
+              <div class="costs">
+                <h4>Biaya domain &amp; hosting <small>(terpisah, estimasi)</small></h4>
+                <p>Dibayar langsung ke penyedia seperti Domainesia, mengikuti harga mereka saat itu.</p>
+                <dl>
+                  <div><dt>Domain .my.id</dt><dd>± Rp15rb / tahun</dd></div>
+                  <div><dt>Domain .com / .id</dt><dd>± Rp150–250rb / tahun</dd></div>
+                  <div><dt>Shared hosting</dt><dd>± Rp15–60rb / bulan</dd></div>
+                  <div><dt>Cloud / VPS + database</dt><dd>± Rp100–500rb+ / bulan</dd></div>
+                </dl>
+              </div>
+
+              <div class="offer__actions">
+                <a class="offer__examples" href="arunika-coffee-demo/index.html" target="_blank" rel="noopener">demo 1 : landing coffee shop · Rp250–500rb <span aria-hidden="true">→</span></a>
+                <a class="offer__examples" href="raka-pratama-demo/index.html" target="_blank" rel="noopener">demo 2 : portofolio ilustrator · Rp250–500rb <span aria-hidden="true">→</span></a>
+                <a class="offer__examples" href="toko-kue-bu-sari/index.html" target="_blank" rel="noopener">demo 3 : katalog toko kue · Rp500rb–1,5jt <span aria-hidden="true">→</span></a>
+                <a class="offer__examples" href="tanah-liat-studio-demo/index.html" target="_blank" rel="noopener">demo 4 : katalog keramik 3D · Rp500rb–1,5jt <span aria-hidden="true">→</span></a>
+              </div>
             </article>
 
-            <article>
+            <article class="offer option offer--single">
               <span>02</span>
               <h3>violin performance</h3>
-              <p>
-                Hadirkan sentuhan musik live yang berkesan untuk acara
-                spesial Anda. Saya menyediakan penampilan biola untuk
-                berbagai momen dan suasana, dengan pilihan lagu yang
-                dapat disesuaikan berdasarkan kesepakatan. Mohon lakukan
-                pemesanan minimal 2 minggu sebelumnya agar persiapan
-                dapat berjalan optimal. Harga mulai dari Rp100.000
-                per lagu, tergantung tingkat kesulitan dan kebutuhan acara.
-              </p>
+              <p class="offer__pitch">Musik biola live untuk bikin acara spesialmu lebih berkesan.</p>
+              <p class="offer__price"><small>mulai dari</small><strong>Rp100.000</strong><small>/ lagu</small></p>
+              <ul class="offer__list">
+                <li>Lagu bisa request, disesuaikan dengan suasana acara</li>
+                <li>Harga tergantung tingkat kesulitan lagu &amp; kebutuhan acara</li>
+                <li>Pesan minimal 2 minggu sebelum hari H</li>
+              </ul>
+              <div class="offer__actions">
+                <a class="offer__pick" href="https://wa.me/6287748240991?text=Halo%2C%20saya%20tertarik%20dengan%20penampilan%20biola%20untuk%20acara%20saya." target="_blank" rel="noopener">Pilih ini <span aria-hidden="true">→</span></a>
+                <!-- TODO: link to your violin performance examples -->
+                <a class="offer__examples" href="#">look at examples <span aria-hidden="true">→</span></a>
+              </div>
             </article>
           </div>
         </details>
@@ -153,13 +242,16 @@
           <h2>Saya sangat<br />berkenan untuk<br />mencari teman<br />:)</h2>
           <ul class="contact-list">
             <li><strong>Whatsapp</strong><a href="tel:+6287748240991">+62 877-4824-0991</a></li>
-            <li><strong>Instagram</strong><a href="https://instagram.com/sejiwanafasbumi">@sejiwanafasbumi</a></li>
+            <li><strong>Instagram</strong><a href="https://instagram.com/soulcanbreath">@soulcanbreath</a></li>
             <li><strong>Email</strong><a href="mailto:jiwabisabernafas@gmail.com">jiwabisabernafas@gmail.com</a></li>
           </ul>
         </div>
       </section>
     </main>
     <footer><a href="#top">Sejiwa Nafas Bumi</a><span>Built for meaningful connections.</span></footer>
-    <script src="/script.js"></script>
+    <audio id="bg-music" loop autoplay>
+      <source src="public/music.mp3" type="audio/mpeg">
+    </audio>
+    <script src="script.js"></script>
   </body>
 </html>

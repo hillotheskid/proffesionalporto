@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<!--
+  DEMO: "Arunika Coffee" is a fictional client. A sample website by Sejiwa Nafas Bumi.
+
+  Credits:
+  - All 3D (cup, saucer, beans, roasting drum, steam, gas flame, dawn) is built procedurally with Three.js. No model files, no photos.
+  - Libraries: Three.js (MIT) and GSAP + ScrollTrigger (GreenSock standard license), loaded from the jsDelivr CDN.
+  - Fonts: Big Shoulders Display (Patric King) & Hanken Grotesk (Alfredo Marco Pradil), SIL Open Font License 1.1, self-hosted from Fontsource.
+-->
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arunika Coffee Roasters: Disangrai semalaman, Jakarta Selatan</title>
+  <meta name="description" content="Arunika Coffee, small-batch roastery di Jakarta Selatan. Biji kopi Nusantara disangrai pelan semalaman. (Website demo)">
+  <meta name="theme-color" content="#141110">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23141110'/%3E%3Cellipse cx='16' cy='16' rx='8' ry='11' fill='%23e2622b'/%3E%3Cpath d='M16 6c-3 4 3 9 0 20' fill='none' stroke='%23141110' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/big-shoulders-display-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+        "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js",
+        "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#konten">Lewati ke konten</a>
+
+  <header class="nav">
+    <a class="brand plate" href="#top" aria-label="Arunika Coffee, ke atas">
+      <span class="brand-name">Arunika</span>
+      <span class="brand-sub">Coffee Roasters</span>
+    </a>
+    <nav aria-label="Navigasi utama">
+      <ul>
+        <li><a href="#cerita">Cerita</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#lokasi">Lokasi</a></li>
+        <li><a class="nav-wa" href="#kontak">Pesan</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="konten">
+    <div class="scene">
+      <div class="stage" aria-hidden="true"><canvas></canvas></div>
+
+      <!-- HERO -->
+      <section class="hero" id="top" aria-labelledby="hero-h">
+        <div class="hero-copy">
+          <h1 id="hero-h">Disangrai semalaman. Diseduh pas fajar.</h1>
+          <p class="hero-sub">Small-batch roastery di Jakarta Selatan. Biji kopi Nusantara, api kecil, dan kesabaran sampai <em>arunika</em>, cahaya pertama pagi.</p>
+          <div class="hero-actions">
+            <a class="btn btn-ember" href="https://wa.me/6281300000000?text=Halo%20Arunika%2C%20aku%20mau%20pesan%20kopi." target="_blank" rel="noopener">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8Z"/><path d="M9 9.5c.4 2.2 2.3 4.2 4.6 4.8l1.2-1.2 1.8.8"/></svg>
+              Pesan via WhatsApp
+            </a>
+            <a class="btn btn-line" href="#menu">Lihat menu</a>
+          </div>
+        </div>
+
+        <div class="gauge-plate plate" aria-label="Status roastery">
+          <p class="gp-head"><span class="live-dot" aria-hidden="true"></span>Drum 01 · lagi nyangrai</p>
+          <p class="gp-value"><span id="drum-temp">203</span><span class="unit">°C</span></p>
+          <p class="gp-foot">Gayo Natural · batch 5 kg</p>
+        </div>
+      </section>
+
+      <!-- STORY (scroll-driven 3D) -->
+      <section class="story" id="cerita" aria-label="Cerita: dari kebun ke cangkir">
+        <article class="beat beat--left">
+          <div class="beat-plate plate">
+            <h2>Dari lereng Gayo, 1.450 mdpl.</h2>
+            <p>Ceri kopi dipetik pas merah, satu per satu, oleh petani yang sudah kerja bareng kami sejak 2019. Prosesnya natural: dijemur 28 hari di para-para bambu sampai manisnya terkunci.</p>
+            <dl class="spec">
+              <div><dt>Origin</dt><dd>Bener Meriah, Aceh</dd></div>
+              <div><dt>Varietas</dt><dd>Abyssinia, Tim-Tim</dd></div>
+              <div><dt>Proses</dt><dd>Natural, 28 hari</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="beat beat--right">
+          <div class="beat-plate plate">
+            <h2>Sangrai pelan. Dengarkan first crack.</h2>
+            <p>Satu batch cuma 5 kg. Apinya kami jaga kecil dan sabar, biar yang keluar manisnya, bukan pahitnya. Kami sangrai malam hari, waktu Jakarta lagi tenang.</p>
+            <div class="roast-gauge">
+              <p class="rg-label">Bean temp</p>
+              <p class="rg-value"><span id="roast-temp">90</span><span class="unit">°C</span></p>
+              <div class="rg-track" aria-hidden="true"><span class="rg-fill" id="roast-fill"></span><span class="rg-crack"></span></div>
+              <p class="rg-mark" id="first-crack">First crack · 196°C</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="beat beat--left">
+          <div class="beat-plate plate">
+            <h2>Secangkir yang jujur.</h2>
+            <p>Diseduh 15 gram untuk 240 ml air 92°C. Di lidah: stroberi matang, cokelat susu, sedikit rempah di akhir. No sugar needed, serius.</p>
+            <dl class="spec">
+              <div><dt>Rasio</dt><dd>1 : 16</dd></div>
+              <div><dt>Air</dt><dd>92°C</dd></div>
+              <div><dt>Notes</dt><dd>Stroberi, cokelat, rempah</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="beat beat--right">
+          <div class="beat-plate plate">
+            <h2>Mampir sebelum matahari terbit.</h2>
+            <p>Kedai kami buka dari jam 6 pagi. Roastery-nya ada di belakang bar, dan kalau drum lagi jalan, kamu boleh lihat langsung. Come early, stay for the second cup.</p>
+            <a class="btn btn-line" href="#lokasi">Lihat lokasi &amp; jam buka</a>
+          </div>
+        </article>
+      </section>
+    </div>
+
+    <!-- MENU -->
+    <section class="section menu" id="menu" aria-labelledby="menu-h">
+      <div class="wrap">
+        <header class="section-head">
+          <h2 id="menu-h">Yang paling sering dipesan</h2>
+          <p>Tiga gelas yang jadi alasan orang balik lagi. Semua pakai biji yang kami sangrai minggu ini.</p>
+        </header>
+        <ol class="menu-list">
+          <li class="menu-item">
+            <div class="mi-main">
+              <h3>Kopi Susu Arunika</h3>
+              <p>Espresso house blend, susu segar dari Pangalengan, gula aren Kulon Progo. Manisnya pas, bukan kemanisan.</p>
+            </div>
+            <dl class="mi-spec">
+              <div><dt>Espresso</dt><dd>18 g</dd></div>
+              <div><dt>Gelas</dt><dd>240 ml</dd></div>
+              <div><dt>Sajian</dt><dd>Es / panas</dd></div>
+            </dl>
+            <p class="mi-price"><span class="cur">Rp</span>32.000</p>
+          </li>
+          <li class="menu-item">
+            <div class="mi-main">
+              <h3>Gayo Natural, V60</h3>
+              <p>Single origin yang jadi bintang cerita di atas. Diseduh manual di depan kamu, kira-kira tiga menit.</p>
+            </div>
+            <dl class="mi-spec">
+              <div><dt>Kopi</dt><dd>15 g</dd></div>
+              <div><dt>Air</dt><dd>240 ml · 92°C</dd></div>
+              <div><dt>Sajian</dt><dd>Panas</dd></div>
+            </dl>
+            <p class="mi-price"><span class="cur">Rp</span>45.000</p>
+          </li>
+          <li class="menu-item">
+            <div class="mi-main">
+              <h3>Es Kopi Fajar</h3>
+              <p>Cold brew 18 jam, tonic, dan kulit jeruk bakar. Seger buat siang Jakarta yang nggak pernah adem.</p>
+            </div>
+            <dl class="mi-spec">
+              <div><dt>Seduh</dt><dd>18 jam</dd></div>
+              <div><dt>Gelas</dt><dd>300 ml</dd></div>
+              <div><dt>Sajian</dt><dd>Es</dd></div>
+            </dl>
+            <p class="mi-price"><span class="cur">Rp</span>38.000</p>
+          </li>
+        </ol>
+        <p class="note">Harga di website demo ini fiktif.</p>
+      </div>
+    </section>
+
+    <!-- LOKASI -->
+    <section class="section visit" id="lokasi" aria-labelledby="lokasi-h">
+      <div class="wrap visit-grid">
+        <div class="visit-where">
+          <h2 id="lokasi-h">Kedai &amp; roastery</h2>
+          <address>
+            Jl. Kemang Timur Raya No. 27<br>
+            Bangka, Mampang Prapatan<br>
+            Jakarta Selatan 12730
+          </address>
+          <p class="visit-tip">Parkir motor di depan, mobil di gang samping. Dari MRT Blok M sekitar 12 menit naik ojek.</p>
+          <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=Kemang%20Timur%2C%20Jakarta%20Selatan" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11Z"/><circle cx="12" cy="10" r="2.2"/></svg>
+            Buka di Google Maps
+          </a>
+        </div>
+        <div class="hours plate">
+          <div class="hours-head">
+            <h3>Jam buka</h3>
+            <p class="open-badge" id="open-badge" hidden></p>
+          </div>
+          <table>
+            <caption class="sr-only">Jam buka kedai, waktu Jakarta (WIB)</caption>
+            <tbody>
+              <tr data-days="1 2 3 4 5" data-open="6" data-close="22"><th scope="row">Senin–Jumat</th><td>06.00–22.00</td></tr>
+              <tr data-days="6 0" data-open="7" data-close="23"><th scope="row">Sabtu–Minggu</th><td>07.00–23.00</td></tr>
+            </tbody>
+          </table>
+          <p class="hours-foot">Roastery tour tiap Sabtu jam 08.00, gratis, maksimal 8 orang. Daftar lewat WhatsApp.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAK -->
+    <section class="section contact" id="kontak" aria-labelledby="kontak-h">
+      <div class="wrap">
+        <h2 id="kontak-h">Pesan biji, reservasi meja, atau cuma mau tanya.</h2>
+        <p class="contact-sub">Biasanya kami bales dalam 15 menit selama jam buka. Biji kopi bisa dikirim se-Jabodetabek di hari yang sama.</p>
+        <a class="btn btn-ember btn-big" href="https://wa.me/6281300000000?text=Halo%20Arunika%2C%20aku%20mau%20pesan%20kopi." target="_blank" rel="noopener">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8Z"/><path d="M9 9.5c.4 2.2 2.3 4.2 4.6 4.8l1.2-1.2 1.8.8"/></svg>
+          Chat via WhatsApp
+        </a>
+        <ul class="contact-alt">
+          <li><span>WhatsApp</span> +62 813-0000-0000</li>
+          <li><span>Instagram</span> <a href="https://instagram.com/arunika.coffee.demo" target="_blank" rel="noopener">@arunika.coffee.demo</a></li>
+          <li><span>Email</span> <a href="mailto:halo@arunika.example">halo@arunika.example</a></li>
+        </ul>
+        <p class="note">Nomor, akun, dan alamat di atas fiktif. Ini website demo.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Demo website oleh Sejiwa Nafas Bumi, bukan bisnis nyata.</p>
+  </footer>
+
+  <script src="js/hours.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

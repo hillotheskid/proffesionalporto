@@ -1,0 +1,44 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-17T05:04:12.048Z",
+        "reason": "Claude decided: the hatched blue stripe marks are taken directly from the user's reference poster (summer forest poster), part of the brief"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-17T05:04:12.504Z",
+        "reason": "Claude decided: false positive, static read gives h1 16px but styles.css sets h1 to clamp(3.4rem,13.5vw,14rem) and h2 up to 6rem"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "toko-kue-bu-sari/index.html"
+        ],
+        "createdAt": "2026-12-17T05:57:52.130Z",
+        "reason": "Claude: the only src-less img is inside <template id=card-template>; app.js sets src from products.js before inserting"
+      },
+      {
+        "rule": "icon-tile-stack",
+        "value": "*",
+        "files": [
+          "tanah-liat-studio-demo/index.html"
+        ],
+        "createdAt": "2026-12-17T06:35:54.912Z",
+        "reason": "Claude: the 44px element is the panel close button, absolutely positioned top-right beside the h2, not a decorative tile"
+      }
+    ]
+  }
+}

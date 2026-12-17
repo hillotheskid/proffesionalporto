@@ -4,7 +4,7 @@ const path = require('path');
 
 const port = Number(process.env.PORT || 3000);
 const root = __dirname;
-const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript' };
+const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2' };
 
 http.createServer((request, response) => {
   const requested = request.url === '/' ? '/index.html' : request.url.split('?')[0];
@@ -18,3 +18,4 @@ http.createServer((request, response) => {
     response.end(content);
   });
 }).listen(port, () => console.log(`[static-site] listening on ${port}`));
+

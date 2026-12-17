@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tanah Liat Studio · Keramik Buatan Tangan dari Yogyakarta</title>
+  <meta name="description" content="Cangkir, mangkuk, vas, dan piring keramik buatan tangan dari Kasongan, Yogyakarta. Lihat di studio 3D dan pesan lewat WhatsApp.">
+  <meta name="theme-color" content="#d8d0c4">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M30 20h40l-4 10c14 8 20 22 18 38-2 14-14 22-34 22S18 82 16 68c-2-16 4-30 18-38z' fill='%239c4a2c'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+        "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js"
+      }
+    }
+  </script>
+  <script type="module" src="app.js"></script>
+</head>
+<body data-view="3d">
+  <header class="top">
+    <div class="brand">
+      <h1>Tanah Liat Studio</h1>
+      <p>Keramik buatan tangan dari Kasongan, Yogyakarta</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Kategori">
+      <button type="button" data-filter="Semua" aria-pressed="true">Semua</button>
+      <button type="button" data-filter="Cangkir" aria-pressed="false">Cangkir</button>
+      <button type="button" data-filter="Mangkuk" aria-pressed="false">Mangkuk</button>
+      <button type="button" data-filter="Vas" aria-pressed="false">Vas</button>
+      <button type="button" data-filter="Piring" aria-pressed="false">Piring</button>
+    </div>
+
+    <div class="view-toggle" role="group" aria-label="Tampilan">
+      <button type="button" id="view-3d" data-view="3d" aria-pressed="true">Studio 3D</button>
+      <button type="button" data-view="list" aria-pressed="false">Daftar</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="stage" class="stage" aria-label="Studio 3D: putar meja untuk melihat keramik">
+      <div id="canvas-wrap" class="canvas-wrap"></div>
+      <p class="stage-loading">Menyiapkan studio…</p>
+      <p class="hint">Geser atau scroll untuk memutar meja. Klik keramik untuk melihat detail.</p>
+
+      <div class="stage-bar">
+        <button type="button" class="icon-btn" data-step="-1" aria-label="Keramik sebelumnya">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div class="caption" aria-live="polite">
+          <p id="cap-name" class="cap-name"></p>
+          <p id="cap-price" class="cap-price"></p>
+        </div>
+        <button type="button" class="icon-btn" data-step="1" aria-label="Keramik berikutnya">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+        <button type="button" id="detail-btn" class="btn btn-quiet">Lihat detail</button>
+      </div>
+
+      <div id="bubble" class="bubble" role="dialog" aria-labelledby="bubble-name" data-tail="left" inert>
+        <button type="button" id="bubble-close" class="icon-btn bubble-close" aria-label="Tutup detail">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <h2 id="bubble-name" tabindex="-1"></h2>
+        <p class="bubble-meta"><span id="bubble-price" class="bubble-price"></span> · <span id="bubble-size"></span></p>
+        <p id="bubble-desc" class="bubble-desc"></p>
+        <fieldset class="glazes">
+          <legend>Warna glasir</legend>
+          <div id="glaze-options" class="glaze-options"></div>
+        </fieldset>
+        <a id="bubble-wa" class="btn btn-wa" target="_blank" rel="noopener">Pesan via WhatsApp</a>
+      </div>
+    </section>
+
+    <section id="list" class="list" aria-label="Daftar keramik" hidden>
+      <p id="no-3d-note" class="no-3d-note" hidden>Perangkat ini belum bisa menampilkan studio 3D, jadi produk ditampilkan sebagai daftar.</p>
+      <ul id="list-items" class="list-items"></ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Jl. Kasongan No. 7, Bangunjiwo, Bantul · Buka Selasa–Minggu, 09.00–17.00</p>
+    <p>Demo website oleh Sejiwa Nafas Bumi, bukan bisnis nyata.</p>
+  </footer>
+
+  <template id="list-item-template">
+    <li class="list-item">
+      <span class="swatch swatch-lg" aria-hidden="true"></span>
+      <div class="list-body">
+        <h2></h2>
+        <p class="list-meta"></p>
+        <p class="list-desc"></p>
+      </div>
+      <div class="list-buy">
+        <p class="list-price"></p>
+        <label>Warna glasir</label>
+        <select></select>
+        <a class="btn btn-wa" target="_blank" rel="noopener">Pesan via WhatsApp</a>
+      </div>
+    </li>
+  </template>
+</body>
+</html>

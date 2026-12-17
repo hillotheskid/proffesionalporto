@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<!--
+  DEMO — "Raka Pratama" adalah klien fiktif. Website contoh paket "Portofolio / Landing".
+
+  Credits:
+  - Semua artwork (potret, 6 karya, stiker) digambar langsung pakai SVG inline. Tidak ada foto / gambar pihak ketiga.
+  - Font: Bricolage Grotesque (Mathieu Triay) & Space Mono (Colophon Foundry),
+    lisensi SIL Open Font License 1.1, di-self-host dari Fontsource (fontsource.org).
+-->
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Raka Pratama — Ilustrator Lepas, Bandung</title>
+  <meta name="description" content="Raka Pratama, ilustrator lepas di Bandung. Ilustrasi buat kemasan, poster, buku anak, dan maskot brand lokal. (Website demo)">
+  <meta name="theme-color" content="#ff5a36">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ff5a36'/%3E%3Crect x='1.5' y='1.5' width='29' height='29' fill='none' stroke='%23111' stroke-width='3'/%3E%3Cpath d='M10 24V8h7a4.5 4.5 0 0 1 0 9h-7m7 0 5 7' fill='none' stroke='%23111' stroke-width='3.5'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/bricolage-grotesque-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#konten">Lewati ke konten</a>
+
+  <!-- Pola bersama untuk semua artwork SVG -->
+  <svg class="defs" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse">
+        <circle cx="5" cy="5" r="2.2" fill="#111"/>
+      </pattern>
+      <pattern id="rain" width="22" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
+        <path d="M11 4V18" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+      </pattern>
+      <pattern id="angklung" width="100" height="100" patternUnits="userSpaceOnUse">
+        <rect x="12" y="18" width="18" height="66" rx="9" fill="#f3eee3" stroke="#111" stroke-width="4"/>
+        <rect x="36" y="34" width="18" height="50" rx="9" fill="#c6f432" stroke="#111" stroke-width="4"/>
+        <path d="M6 90H60M8 11H34" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="78" cy="30" r="12" fill="#111"/>
+        <path d="M66 72l8-10 8 10 8-10" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </pattern>
+    </defs>
+  </svg>
+
+  <header class="nav">
+    <div class="wrap">
+      <a class="logo" href="#top">raka<span>.gbr</span></a>
+      <nav aria-label="Navigasi utama">
+        <ul>
+          <li><a class="link" href="#karya">Karya</a></li>
+          <li><a class="link" href="#layanan">Layanan</a></li>
+          <li><a class="link" href="#kontak">Kontak</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="konten">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="wrap">
+        <div class="hero-text">
+          <p class="kicker"><span class="dot" aria-hidden="true"></span> Ilustrator lepas · Bandung</p>
+          <h1>Raka <span class="hl">Pratama</span></h1>
+          <p class="pitch">Gambar yang bikin brand kamu kelihatan <em>punya nyawa</em> — buat kemasan, poster, sampai maskot.</p>
+          <div class="cta">
+            <a class="btn" href="https://wa.me/6281200000000?text=Halo%20Raka%2C%20aku%20lihat%20portofolio%20kamu%20dan%20mau%20tanya%20soal%20ilustrasi." target="_blank" rel="noopener">
+              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.2 18.6Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>
+              Hubungi via WhatsApp
+            </a>
+            <a class="btn btn--ghost" href="#karya">
+              Lihat karya
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+            </a>
+          </div>
+          <ul class="stats">
+            <li><b>6</b>tahun ngegambar</li>
+            <li><b>80+</b>klien UMKM</li>
+            <li><b>&lt;1</b>jam bales chat</li>
+          </ul>
+        </div>
+
+        <figure class="portrait">
+          <div class="portrait-card">
+            <svg viewBox="0 0 300 340" role="img" aria-label="Ilustrasi potret Raka: topi bucket, kacamata bulat, pensil di telinga">
+              <rect width="300" height="340" fill="#c6f432"/>
+              <circle cx="150" cy="150" r="118" fill="url(#dots)" opacity=".22"/>
+              <rect x="128" y="200" width="44" height="56" fill="#e8a87c" stroke="#111" stroke-width="6"/>
+              <path d="M30 340Q40 252 150 248Q260 252 270 340Z" fill="#f3eee3" stroke="#111" stroke-width="6" stroke-linejoin="round"/>
+              <path d="M120 251l30 34 30-34" fill="none" stroke="#111" stroke-width="5" stroke-linejoin="round"/>
+              <circle cx="88" cy="168" r="14" fill="#e8a87c" stroke="#111" stroke-width="6"/>
+              <circle cx="212" cy="168" r="14" fill="#e8a87c" stroke="#111" stroke-width="6"/>
+              <ellipse cx="150" cy="160" rx="64" ry="72" fill="#e8a87c" stroke="#111" stroke-width="6"/>
+              <path d="M90 120Q94 58 150 56Q206 58 210 120Z" fill="#111"/>
+              <path d="M92 106Q150 96 208 106L209 117Q150 107 91 117Z" fill="#ff5a36"/>
+              <path d="M58 124Q150 104 242 124L236 142Q150 126 64 142Z" fill="#111"/>
+              <circle cx="126" cy="170" r="19" fill="#f3eee3" stroke="#111" stroke-width="5"/>
+              <circle cx="174" cy="170" r="19" fill="#f3eee3" stroke="#111" stroke-width="5"/>
+              <path d="M145 168h10" stroke="#111" stroke-width="5"/>
+              <circle cx="129" cy="172" r="5" fill="#111"/>
+              <circle cx="177" cy="172" r="5" fill="#111"/>
+              <circle cx="110" cy="200" r="8" fill="#ff5a36" opacity=".6"/>
+              <circle cx="190" cy="200" r="8" fill="#ff5a36" opacity=".6"/>
+              <path d="M134 208Q150 222 166 208" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+              <g transform="translate(206 150) rotate(-40)">
+                <rect x="-6" y="-8" width="62" height="16" fill="#ff5a36" stroke="#111" stroke-width="4"/>
+                <path d="M56-8L76 0 56 8Z" fill="#f3eee3" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+              </g>
+            </svg>
+          </div>
+          <figcaption class="portrait-tag">Halo, ini aku!</figcaption>
+          <div class="spin" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="58" fill="#ff5a36" stroke="#111" stroke-width="3"/>
+              <path id="ring" d="M60 60m-42 0a42 42 0 1 1 84 0a42 42 0 1 1-84 0" fill="none"/>
+              <text font-family="Space Mono, monospace" font-size="10" font-weight="700" textLength="262" lengthAdjust="spacing"><textPath href="#ring">BUKA SLOT JANUARI • SISA 2 SLOT •</textPath></text>
+              <path d="M60 38l6 16 16 6-16 6-6 16-6-16-16-6 16-6Z" fill="#111"/>
+            </svg>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-group">Poster <b class="star"></b> Kemasan <b class="star"></b> Maskot <b class="star"></b> Buku anak <b class="star"></b> Mural <b class="star"></b> Merchandise <b class="star"></b></span>
+        <span class="marquee-group">Poster <b class="star"></b> Kemasan <b class="star"></b> Maskot <b class="star"></b> Buku anak <b class="star"></b> Mural <b class="star"></b> Merchandise <b class="star"></b></span>
+      </div>
+    </div>
+
+    <!-- TENTANG -->
+    <section id="tentang" aria-labelledby="tentang-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="tentang-h">Tentang</h2>
+          <span class="sec-num">(01)</span>
+        </div>
+        <div class="about-grid">
+          <div class="about-text">
+            <p class="about-lead">Halo, aku Raka. Aku gambar buat <mark>kedai kopi, brand lokal, sampai buku anak</mark> — dari meja kecil di Bandung.</p>
+            <p>Udah 6 tahun aku ngegambar full-time. Gayaku: warna berani, garis tebal, dan sedikit iseng. Aku paling seneng kerja bareng UMKM yang punya cerita, karena gambar yang bagus itu lahir dari ngobrol, bukan cuma dari brief.</p>
+            <p>Kalau kamu butuh gambar yang bikin orang berhenti scroll, kayaknya kita bakal cocok.</p>
+          </div>
+          <div class="facts">
+            <h3>Kartu fakta</h3>
+            <dl>
+              <div><dt>Basis</dt><dd>Dago, Bandung</dd></div>
+              <div><dt>Alat</dt><dd>iPad + kertas bekas</dd></div>
+              <div><dt>Bahan bakar</dt><dd>Kopi tubruk &amp; batagor</dd></div>
+              <div><dt>Format file</dt><dd>PNG, SVG, siap cetak</dd></div>
+              <div><dt>Status</dt><dd>Buka slot Januari</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KARYA -->
+    <section id="karya" aria-labelledby="karya-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="karya-h">Karya pilihan</h2>
+          <span class="sec-num">(02)</span>
+        </div>
+        <p class="hint">Klik kartunya buat lihat cerita di balik gambarnya.</p>
+        <ul class="work-grid">
+          <li class="work" data-desc="Seri poster buat kedai kopi kecil di Braga. Konsepnya matahari pagi yang nongol dari balik cangkir — sederhana, gampang diinget, dan kebaca dari seberang jalan.">
+            <span class="sticker">Baru!</span>
+            <svg class="work-art" viewBox="0 0 400 300" role="img" aria-label="Poster: cangkir kopi beruap di depan matahari hijau, latar oranye">
+              <rect width="400" height="300" fill="#ff5a36"/>
+              <rect width="400" height="300" fill="url(#dots)" opacity=".16"/>
+              <circle cx="285" cy="100" r="62" fill="#c6f432" stroke="#111" stroke-width="6"/>
+              <path d="M158 118q-14-18 0-36q14-18 0-36M198 118q-14-18 0-36q14-18 0-36" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+              <path d="M256 160h18a26 26 0 0 1 0 52h-24" fill="none" stroke="#111" stroke-width="8"/>
+              <path d="M112 140H260V206a42 42 0 0 1-42 42H154a42 42 0 0 1-42-42Z" fill="#f3eee3" stroke="#111" stroke-width="6" stroke-linejoin="round"/>
+              <rect x="112" y="172" width="148" height="20" fill="#ff5a36" stroke="#111" stroke-width="5"/>
+              <rect x="80" y="248" width="220" height="16" rx="8" fill="#111"/>
+            </svg>
+            <div class="work-body">
+              <div>
+                <p class="work-meta">Poster · Kedai Seduh Braga · 2026</p>
+                <h3><button type="button">Kopi Pagi di Braga</button></h3>
+              </div>
+              <span class="work-open" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="#111" stroke-width="3"/></svg></span>
+            </div>
+          </li>
+
+          <li class="work" data-desc="Enam kartu pos buat toko suvenir di Lembang. Gunungnya digambar kayak perahu kebalik, sesuai legendanya. Jadi yang paling laku buat oleh-oleh turis.">
+            <svg class="work-art" viewBox="0 0 400 300" role="img" aria-label="Kartu pos: gunung hijau berbentuk perahu terbalik, matahari oranye, awan">
+              <rect width="400" height="300" fill="#f3eee3"/>
+              <circle cx="310" cy="78" r="38" fill="#ff5a36" stroke="#111" stroke-width="6"/>
+              <rect x="36" y="58" width="120" height="30" rx="15" fill="#fffdf8" stroke="#111" stroke-width="5"/>
+              <rect x="214" y="122" width="90" height="26" rx="13" fill="#fffdf8" stroke="#111" stroke-width="5"/>
+              <path d="M-10 236C50 216 80 140 140 132L262 128C320 134 350 214 410 236V300H-10Z" fill="#c6f432" stroke="#111" stroke-width="6" stroke-linejoin="round"/>
+              <path d="M-10 236C50 216 80 140 140 132L262 128C320 134 350 214 410 236V300H-10Z" fill="url(#dots)" opacity=".28"/>
+              <path d="M150 136q56 14 106-2" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+              <path d="M-10 300V262Q90 228 190 258T410 250V300Z" fill="#111"/>
+              <path d="M70 254l12-24 12 24ZM300 248l10-20 10 20ZM322 250l8-16 8 16Z" fill="#f3eee3"/>
+            </svg>
+            <div class="work-body">
+              <div>
+                <p class="work-meta">Kartu pos · Pos Lembang Studio · 2025</p>
+                <h3><button type="button">Tangkuban Parahu, Katanya</button></h3>
+              </div>
+              <span class="work-open" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="#111" stroke-width="3"/></svg></span>
+            </div>
+          </li>
+
+          <li class="work" data-desc="Ilustrasi 24 halaman buat buku cerita anak tentang kucing kampung yang nyari rumah baru. Warnanya sengaja dibatasi tiga biar ongkos cetaknya ramah.">
+            <svg class="work-art" viewBox="0 0 400 300" role="img" aria-label="Buku anak: wajah kucing oranye bermata bulat di latar hijau">
+              <rect width="400" height="300" fill="#c6f432"/>
+              <path d="M60 58v24M48 70h24M340 208v24M328 220h24M330 46v18M321 55h18" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+              <path d="M122 170L134 64 196 128ZM278 170L266 64 204 128Z" fill="#ff5a36" stroke="#111" stroke-width="6" stroke-linejoin="round"/>
+              <path d="M140 126l4-30 22 22ZM260 126l-4-30-22 22Z" fill="#f3eee3"/>
+              <path d="M110 300Q120 262 200 262Q280 262 290 300Z" fill="#ff5a36" stroke="#111" stroke-width="6"/>
+              <ellipse cx="200" cy="198" rx="105" ry="80" fill="#ff5a36" stroke="#111" stroke-width="6"/>
+              <path d="M185 128v16M200 124v22M215 128v16" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="162" cy="190" r="16" fill="#111"/>
+              <circle cx="238" cy="190" r="16" fill="#111"/>
+              <circle cx="167" cy="184" r="5" fill="#fffdf8"/>
+              <circle cx="243" cy="184" r="5" fill="#fffdf8"/>
+              <path d="M190 214h20l-10 11Z" fill="#111" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M200 225q-10 16-24 6M200 225q10 16 24 6" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+              <path d="M120 212H70M122 228L76 242M280 212H330M278 228L324 242" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+            <div class="work-body">
+              <div>
+                <p class="work-meta">Buku anak · Penerbit Kancil Kecil · 2025</p>
+                <h3><button type="button">Si Ucing Nyari Rumah</button></h3>
+              </div>
+              <span class="work-open" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="#111" stroke-width="3"/></svg></span>
+            </div>
+          </li>
+
+          <li class="work" data-desc="Maskot buat warung batagor yang mau buka cabang ketiga. Pakai caping biar kerasa jajanan pinggir jalan, senyumnya dibikin lebar biar ramah dipasang di stiker dan gerobak.">
+            <span class="sticker sticker--loud">Favorit</span>
+            <svg class="work-art" viewBox="0 0 400 300" role="img" aria-label="Maskot: karakter bulat hijau berkumis memakai caping oranye, latar hitam">
+              <rect width="400" height="300" fill="#111"/>
+              <path d="M70 70l6 14 14 6-14 6-6 14-6-14-14-6 14-6ZM330 196l5 11 11 5-11 5-5 11-5-11-11-5 11-5ZM96 222l4 8 8 4-8 4-4 8-4-8-8-4 8-4Z" fill="#c6f432"/>
+              <circle cx="200" cy="190" r="82" fill="#c6f432" stroke="#f3eee3" stroke-width="6"/>
+              <ellipse cx="172" cy="170" rx="9" ry="13" fill="#111"/>
+              <ellipse cx="228" cy="170" rx="9" ry="13" fill="#111"/>
+              <circle cx="150" cy="200" r="10" fill="#ff5a36" opacity=".7"/>
+              <circle cx="250" cy="200" r="10" fill="#ff5a36" opacity=".7"/>
+              <path d="M200 198q-20-12-42 2q22 10 42 0q20 10 42-2q-22-14-42 0Z" fill="#111"/>
+              <path d="M168 218Q200 254 232 218Z" fill="#ff5a36" stroke="#111" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M92 132L200 58 308 132Q200 116 92 132Z" fill="#ff5a36" stroke="#f3eee3" stroke-width="6" stroke-linejoin="round"/>
+              <path d="M200 60L168 124M200 60L232 124" stroke="#111" stroke-width="4"/>
+            </svg>
+            <div class="work-body">
+              <div>
+                <p class="work-meta">Maskot · Batagor Mang Ujang · 2024</p>
+                <h3><button type="button">Mang Batagor</button></h3>
+              </div>
+              <span class="work-open" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="#111" stroke-width="3"/></svg></span>
+            </div>
+          </li>
+
+          <li class="work" data-desc="Pola repeat buat kemasan teh lokal. Bentuk tabung angklung disederhanakan jadi motif yang tetap rapi walaupun kemasannya dilipat dan dipotong.">
+            <svg class="work-art" viewBox="0 0 400 300" role="img" aria-label="Kemasan: pola tabung bambu angklung berulang dengan label krem di tengah">
+              <rect width="400" height="300" fill="#ff5a36"/>
+              <rect width="400" height="300" fill="url(#angklung)"/>
+              <g transform="rotate(-4 200 150)">
+                <rect x="105" y="105" width="190" height="90" fill="#f3eee3" stroke="#111" stroke-width="6"/>
+                <path d="M127 135H273M127 162H228" stroke="#111" stroke-width="9" stroke-linecap="round"/>
+                <circle cx="262" cy="168" r="11" fill="#ff5a36" stroke="#111" stroke-width="4"/>
+              </g>
+            </svg>
+            <div class="work-body">
+              <div>
+                <p class="work-meta">Kemasan · Teh Seuseupan · 2024</p>
+                <h3><button type="button">Pola Angklung</button></h3>
+              </div>
+              <span class="work-open" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="#111" stroke-width="3"/></svg></span>
+            </div>
+          </li>
+
+          <li class="work" data-desc="Sampul zine kumpulan cerpen tentang musim hujan di Bandung. Dicetak risograph dua warna, makanya ada tekstur titik-titik dan garis hujan yang sengaja dibiarkan kasar.">
+            <svg class="work-art" viewBox="0 0 400 300" role="img" aria-label="Sampul zine: payung oranye di tengah hujan, genangan hijau di bawahnya">
+              <rect width="400" height="300" fill="#f3eee3"/>
+              <rect width="400" height="300" fill="url(#rain)" opacity=".45"/>
+              <ellipse cx="200" cy="268" rx="130" ry="16" fill="#c6f432" stroke="#111" stroke-width="5"/>
+              <path d="M200 160V246a16 16 0 0 1-32 0" fill="none" stroke="#111" stroke-width="8" stroke-linecap="round"/>
+              <path d="M200 44V28" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+              <path d="M84 160A116 116 0 0 1 316 160q-29-22-58 0q-29-22-58 0q-29-22-58 0q-29-22-58 0Z" fill="#ff5a36" stroke="#111" stroke-width="6" stroke-linejoin="round"/>
+              <path d="M200 44Q166 100 142 160M200 44Q234 100 258 160M200 44V160" fill="none" stroke="#111" stroke-width="4"/>
+            </svg>
+            <div class="work-body">
+              <div>
+                <p class="work-meta">Sampul zine · Kolektif Gerimis · 2023</p>
+                <h3><button type="button">Hujan Terus, Bandung</button></h3>
+              </div>
+              <span class="work-open" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="#111" stroke-width="3"/></svg></span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- LAYANAN -->
+    <section id="layanan" aria-labelledby="layanan-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="layanan-h">Yang aku kerjain</h2>
+          <span class="sec-num">(03)</span>
+        </div>
+        <ul class="svc-grid">
+          <li class="svc">
+            <span class="svc-num">01</span>
+            <h3>Ilustrasi brand &amp; kemasan</h3>
+            <p class="svc-desc">Gambar buat label, kemasan, sampai merchandise. Biar produk kamu langsung beda sendiri di rak.</p>
+            <p class="svc-price">Mulai <b>Rp1,5jt</b></p>
+          </li>
+          <li class="svc">
+            <span class="svc-num">02</span>
+            <h3>Poster &amp; konten sosmed</h3>
+            <p class="svc-desc">Poster acara, papan menu, atau seri konten Instagram yang konsisten. Bisa paket bulanan.</p>
+            <p class="svc-price">Mulai <b>Rp350rb</b>/desain</p>
+          </li>
+          <li class="svc">
+            <span class="svc-num">03</span>
+            <h3>Maskot &amp; karakter</h3>
+            <p class="svc-desc">Karakter lengkap dengan 5 ekspresi dan pose dasar, siap dipakai di stiker, gerobak, atau feed.</p>
+            <p class="svc-price">Mulai <b>Rp2jt</b></p>
+          </li>
+        </ul>
+        <p class="hint hint--after">Revisi 2x sudah termasuk. Harga bisa ngobrol dulu buat UMKM.</p>
+      </div>
+    </section>
+
+    <!-- KONTAK -->
+    <section id="kontak" aria-labelledby="kontak-h">
+      <div class="wrap">
+        <div class="contact-box">
+          <span class="sticker sticker--big">Bales cepet!</span>
+          <h2 id="kontak-h">Ada proyek? Ngobrol aja dulu.</h2>
+          <p>Ceritain aja idenya, nggak usah rapi. Nanti aku bantu rumusin bareng, gratis.</p>
+          <ul class="contact-list">
+            <li>
+              <a class="contact-card" href="https://wa.me/6281200000000?text=Halo%20Raka%2C%20aku%20lihat%20portofolio%20kamu%20dan%20mau%20tanya%20soal%20ilustrasi." target="_blank" rel="noopener">
+                <span class="contact-label">WhatsApp</span>
+                <span class="contact-value">+62 812-0000-0000</span>
+              </a>
+            </li>
+            <li>
+              <a class="contact-card" href="https://instagram.com/raka.gambar.demo" target="_blank" rel="noopener">
+                <span class="contact-label">Instagram</span>
+                <span class="contact-value">@raka.gambar.demo</span>
+              </a>
+            </li>
+            <li>
+              <a class="contact-card" href="mailto:halo@rakapratama.example">
+                <span class="contact-label">Email</span>
+                <span class="contact-value">halo@rakapratama.example</span>
+              </a>
+              <button class="copy" type="button" data-copy="halo@rakapratama.example">Salin</button>
+            </li>
+          </ul>
+          <p class="demo-note">* Nomor, akun &amp; email di atas fiktif — ini website demo.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>Demo website oleh Sejiwa Nafas Bumi, bukan bisnis nyata.</p>
+      <p><a href="#top">Balik ke atas</a></p>
+    </div>
+  </footer>
+
+  <dialog class="dialog" id="work-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-art"></div>
+    <div class="dialog-body">
+      <p class="dialog-meta"></p>
+      <h3 id="dialog-title"></h3>
+      <p class="dialog-desc"></p>
+      <form method="dialog"><button class="btn btn--small">Tutup</button></form>
+    </div>
+  </dialog>
+
+  <p class="toast" role="status" aria-live="polite"></p>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

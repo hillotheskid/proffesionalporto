@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toko Kue Bu Sari · Kue Rumahan di Bekasi</title>
+  <meta name="description" content="Kue basah, kue kering, dan hampers buatan rumah dari dapur Bu Sari di Bekasi. Pesan mudah lewat WhatsApp.">
+  <meta name="theme-color" content="#e11d48">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='50' fill='%23e11d48'/><text x='50' y='68' font-size='56' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'>S</text></svg>">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="styles.css">
+  <script src="products.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Langsung ke isi</a>
+  <p id="promo-bar" class="promo-bar" hidden></p>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#beranda">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>Toko Kue Bu Sari</span>
+      </a>
+      <nav class="nav" aria-label="Menu utama">
+        <a href="#katalog">Katalog</a>
+        <a href="#tentang">Tentang Kami</a>
+        <a href="#cara-pesan">Cara Pesan</a>
+        <a href="#lokasi">Lokasi</a>
+        <a href="#testimoni">Testimoni</a>
+      </nav>
+      <a class="btn btn-wa btn-small" data-wa="Halo Bu Sari, saya mau tanya-tanya soal kue." target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section id="beranda" class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h1>Kue rumahan yang bikin kangen.</h1>
+          <p class="lead">Sejak 2009, Bu Sari memanggang kue dari dapur rumahnya di Bekasi Timur, pakai mentega asli dan tanpa pengawet, dibuat setelah Anda pesan.</p>
+          <div class="hero-actions">
+            <a class="btn btn-wa" data-wa="Halo Bu Sari, saya mau pesan kue. Bisa dibantu?" target="_blank" rel="noopener">Pesan via WhatsApp</a>
+            <a class="btn btn-outline" href="#katalog">Lihat Katalog</a>
+          </div>
+          <ul class="badges">
+            <li>Tanpa pengawet</li>
+            <li>Dibuat fresh tiap hari</li>
+            <li>Antar se-Bekasi</li>
+          </ul>
+        </div>
+        <!-- Foto: Unsplash, https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62 -->
+        <img class="hero-img" src="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?w=800&h=800&fit=crop&auto=format&q=70" width="800" height="800" alt="Kue cokelat bertingkat dengan buah beri di atasnya" fetchpriority="high">
+      </div>
+    </section>
+
+    <!-- Paling laris -->
+    <section class="section" aria-labelledby="laris-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="laris-title">Paling Laris</h2>
+          <a class="link-more" href="#katalog">Lihat semua produk →</a>
+        </div>
+        <div id="bestseller-grid" class="grid"></div>
+      </div>
+    </section>
+
+    <!-- Katalog -->
+    <section id="katalog" class="section section-tint" aria-labelledby="katalog-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="katalog-title">Katalog</h2>
+        </div>
+        <div class="catalog-tools">
+          <div class="tabs" role="group" aria-label="Filter kategori">
+            <button type="button" data-category="Semua" aria-pressed="true">Semua</button>
+            <button type="button" data-category="Promo" aria-pressed="false" class="tab-promo">🔥 Promo</button>
+            <button type="button" data-category="Kue Basah" aria-pressed="false">Kue Basah</button>
+            <button type="button" data-category="Kue Kering" aria-pressed="false">Kue Kering</button>
+            <button type="button" data-category="Hampers" aria-pressed="false">Hampers</button>
+          </div>
+          <label class="search">
+            <span class="visually-hidden">Cari produk</span>
+            <input id="search" type="search" placeholder="Cari produk…" autocomplete="off">
+          </label>
+        </div>
+        <p id="catalog-count" class="catalog-count" aria-live="polite"></p>
+        <div id="product-grid" class="grid"></div>
+      </div>
+    </section>
+
+    <!-- Tentang kami -->
+    <section id="tentang" class="section" aria-labelledby="tentang-title">
+      <div class="container split">
+        <!-- Foto: Unsplash, https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e -->
+        <img class="about-img" src="https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e?w=700&h=560&fit=crop&auto=format&q=70" width="700" height="560" loading="lazy" decoding="async" alt="Krim sedang dihias di atas kue bertingkat">
+        <div>
+          <h2 id="tentang-title">Tentang Kami</h2>
+          <p>Semua berawal dari pesanan tetangga untuk arisan. Tahun 2009, Bu Sari mulai menerima pesanan kue dari dapur rumahnya di Bekasi Timur, dan sampai sekarang resepnya tidak berubah.</p>
+          <p>Kami pakai mentega asli, telur segar, dan tanpa pengawet. Karena kue baru dibuat setelah dipesan, yang sampai di meja Anda selalu fresh.</p>
+          <ul class="facts">
+            <li><strong>15+</strong> tahun di dapur</li>
+            <li><strong>12</strong> pilihan kue</li>
+            <li><strong>H-1</strong> pesan, besok jadi</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cara pesan -->
+    <section id="cara-pesan" class="section section-tint" aria-labelledby="cara-title">
+      <div class="container">
+        <h2 id="cara-title">Cara Pesan</h2>
+        <ol class="steps">
+          <li>
+            <h3>Pilih produk</h3>
+            <p>Lihat katalog, lalu tekan tombol “Pesan” di produk yang Anda mau.</p>
+          </li>
+          <li>
+            <h3>Kirim pesan WhatsApp</h3>
+            <p>Pesan otomatis sudah terisi. Tinggal tambahkan jumlah dan tanggal ambil atau kirim.</p>
+          </li>
+          <li>
+            <h3>Bayar &amp; terima</h3>
+            <p>Bayar lewat transfer atau QRIS. Ambil di rumah kami, atau kami antar (ongkir sesuai jarak).</p>
+          </li>
+        </ol>
+        <p class="note">Kue basah &amp; kering: pesan H-1. Hampers &amp; kue ulang tahun: pesan H-3.</p>
+      </div>
+    </section>
+
+    <!-- Lokasi & jam buka -->
+    <section id="lokasi" class="section" aria-labelledby="lokasi-title">
+      <div class="container split">
+        <div>
+          <h2 id="lokasi-title">Lokasi &amp; Jam Buka</h2>
+          <address>
+            Jl. Melati Raya No. 12, Bekasi Timur<br>
+            Kota Bekasi, Jawa Barat
+          </address>
+          <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&amp;query=Bekasi+Timur" target="_blank" rel="noopener">Buka di Google Maps</a>
+        </div>
+        <table class="hours">
+          <caption class="visually-hidden">Jam buka</caption>
+          <tbody>
+            <tr><th scope="row">Senin – Jumat</th><td>08.00 – 18.00</td></tr>
+            <tr><th scope="row">Sabtu</th><td>08.00 – 16.00</td></tr>
+            <tr><th scope="row">Minggu</th><td>08.00 – 12.00</td></tr>
+            <tr><th scope="row">Tanggal merah</th><td>Tutup</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Testimoni -->
+    <section id="testimoni" class="section section-tint" aria-labelledby="testimoni-title">
+      <div class="container">
+        <h2 id="testimoni-title">Kata Pelanggan</h2>
+        <p class="note">Testimoni di bawah ini fiktif, hanya contoh untuk demo.</p>
+        <div class="testimonials">
+          <figure>
+            <blockquote>“Brownies kukusnya lembut banget, anak-anak langsung habisin satu loyang. Pasti pesan lagi.”</blockquote>
+            <figcaption>Rina, Bekasi Barat <span>(contoh)</span></figcaption>
+          </figure>
+          <figure>
+            <blockquote>“Hampers Lebaran buat kantor rapi dan tepat waktu. Kotaknya cantik, klien kami suka.”</blockquote>
+            <figcaption>Pak Dedi, Cikarang <span>(contoh)</span></figcaption>
+          </figure>
+          <figure>
+            <blockquote>“Lapis legitnya wangi dan nggak terlalu manis. Rasanya kayak buatan nenek dulu.”</blockquote>
+            <figcaption>Bu Wati, Bekasi Timur <span>(contoh)</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ajakan akhir -->
+    <section class="section cta">
+      <div class="container cta-inner">
+        <h2>Ada yang bisa kami bantu?</h2>
+        <p>Tanya stok, harga, atau pesanan khusus langsung lewat WhatsApp.</p>
+        <a class="btn btn-wa" data-wa="Halo Bu Sari, saya mau pesan kue. Bisa dibantu?" target="_blank" rel="noopener">Pesan via WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-brand">Toko Kue Bu Sari</p>
+      <p>Jl. Melati Raya No. 12, Bekasi Timur · Buka setiap hari kecuali tanggal merah</p>
+      <p class="demo-note">Demo website oleh Sejiwa Nafas Bumi, bukan bisnis nyata.</p>
+    </div>
+  </footer>
+
+  <template id="card-template">
+    <article class="card">
+      <div class="card-media">
+        <img class="card-img" width="600" height="450" loading="lazy" decoding="async" alt="">
+        <span class="card-discount" hidden></span>
+        <span class="card-label" hidden></span>
+      </div>
+      <div class="card-body">
+        <p class="card-category"></p>
+        <h3 class="card-title"></h3>
+        <p class="card-desc"></p>
+        <div class="card-pricing">
+          <p class="card-price"></p>
+          <p class="card-old" hidden><span class="visually-hidden">Harga normal </span><s></s></p>
+          <p class="card-save" hidden></p>
+        </div>
+        <p class="card-meta" hidden><span class="star" aria-hidden="true">★</span> <span class="card-meta-text"></span></p>
+        <a class="btn btn-wa btn-small card-btn" target="_blank" rel="noopener">Pesan</a>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
