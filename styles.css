@@ -87,6 +87,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-snap-type: y proximity; /* gentle: only snaps when you stop near a section start */
   background: var(--paper);
   scrollbar-color: var(--blue) var(--paper);
 }
@@ -997,7 +998,7 @@ footer span {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html { scroll-behavior: auto; scroll-snap-type: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .reveal { opacity: 1; transform: none; }
 }
@@ -1016,3 +1017,7 @@ footer span {
   60% { transform: translate(var(--x), var(--y)) rotate(calc(var(--r) * 0.6)); opacity: 1; }
   100% { transform: translate(var(--x), calc(var(--y) + 140px)) rotate(var(--r)); opacity: 0; }
 }
+
+/* Scroll snap points: the hero and every main section. */
+.hero,
+.section { scroll-snap-align: start; }
