@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>untitled(3) - Paint</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='82' font-size='84'>🐱</text></svg>">
+  <style>
+    :root { --hot: #e00a70; --u: 1cqw; }
+    @media (min-aspect-ratio: 1/1) { :root { --u: min(.625cqw, 1.15svh); } }
+
+    * { box-sizing: border-box; margin: 0; }
+    body { background: #fff; color: #000; font: bold 16px/1.3 Arial, Helvetica, sans-serif; overflow-x: clip; }
+    main { container-type: inline-size; cursor: crosshair; }
+    ul, ol { list-style: none; padding: 0; }
+    b { color: var(--hot); }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--hot); outline-offset: 2px; }
+
+    /* one slide. --u is 1/100 of the width on phones, 1/160 on wide screens */
+    .s {
+      position: relative; isolation: isolate; overflow: clip; min-height: 100svh;
+      display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center;
+      gap: calc(5 * var(--u)); padding: calc(9 * var(--u)) calc(4 * var(--u));
+    }
+    .s > *, .col > *, .row > * { flex: none; }
+    .left { justify-content: flex-start; }
+    .right { justify-content: flex-end; }
+    .pale { background: #ffd3e6; }
+    .pale b { color: #b8005a; }
+    .hot { background: var(--hot); color: #fff; }
+    .hot b { color: #000; }
+    .br { flex-basis: 100%; height: 0; }
+    .col { display: flex; flex-direction: column; align-items: center; gap: calc(3 * var(--u)); }
+    .row { display: flex; align-items: center; gap: calc(3 * var(--u)); }
+
+    /* .t = text squashed into a box, .d = drawing. both are canvases sized by --w and --h */
+    .t, .d, .pile {
+      display: block; position: relative;
+      width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); rotate: calc(var(--r, 0) * 1deg);
+    }
+    .t canvas, .pile > .d:first-child { display: block; width: 100%; height: 100%; }
+    .d, .t[data-res] canvas { image-rendering: pixelated; }
+    .d { filter: drop-shadow(3px 0 #fff) drop-shadow(-3px 0 #fff) drop-shadow(0 3px #fff); }
+    .t, .d { transform: skew(calc(var(--k, 0) * 1deg)); }
+    .sel { outline: 2px dashed #000; outline-offset: 6px; }
+    .fakepng { background: repeating-conic-gradient(#ccc 0 25%, #fff 0 50%) 0 0 / calc(5 * var(--u)) calc(5 * var(--u)); }
+    .stick { position: absolute; left: var(--x); top: var(--y); }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    @media (min-aspect-ratio: 1/1) {
+      .t, .d, .pile { width: calc(var(--W, var(--w)) * var(--u)); height: calc(var(--H, var(--h)) * var(--u)); }
+    }
+    @media (max-aspect-ratio: 1/1) { .turn { rotate: 90deg; margin-block: calc(6 * var(--u)); } }
+
+    /* the clean bits */
+    .clean { width: min(100%, 680px); font: 400 15px/1.5 system-ui, sans-serif; color: #1f2024; text-align: left; }
+    .clean h2 { font-size: 22px; line-height: 1.25; font-weight: 650; text-wrap: balance; }
+    .clean .sub { color: #5c5f68; margin-bottom: 24px; }
+    .clean figcaption { color: #5c5f68; font-size: 14px; margin-top: 20px; }
+    .bar, .keys { display: flex; gap: 2px; }
+    .bar i { height: 24px; background: #c4c7cf; }
+    .bar i:first-child { background: var(--hot); }
+    .bar i:last-child { border-radius: 0 4px 4px 0; }
+    .keys { margin: 8px 0 20px; font-size: 14px; }
+    .keys strong { display: block; font-size: 22px; line-height: 1.2; font-weight: 650; }
+    .clean table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .clean th, .clean td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid #e2e3e8; }
+    .clean th { font-weight: 600; color: #5c5f68; }
+    .clean td:first-child { width: 52%; }
+    .fine { width: min(100%, 680px); font-size: 14px; font-weight: 400; }
+
+    .ugly { width: calc(92 * var(--u)); border-collapse: collapse; rotate: -1.5deg; font-size: calc(4.6 * var(--u)); line-height: 1.1; }
+    .ugly th, .ugly td { border: calc(.8 * var(--u)) solid #000; padding: calc(1.6 * var(--u)); text-align: left; }
+    .ugly thead th { background: #ffd3e6; }
+
+    .dialog {
+      width: calc(78 * var(--u)); margin-bottom: calc(6 * var(--u)); rotate: 2deg;
+      border: 3px solid #000; background: #fff; font-size: calc(4.6 * var(--u)); line-height: 1.3;
+      box-shadow: calc(2 * var(--u)) calc(2 * var(--u)) #fff, calc(2 * var(--u)) calc(2 * var(--u)) 0 3px #000,
+        calc(4 * var(--u)) calc(4 * var(--u)) #fff, calc(4 * var(--u)) calc(4 * var(--u)) 0 3px #000;
+    }
+    .dialog p { padding: calc(3 * var(--u)); }
+    .dialog p:first-child { display: flex; justify-content: space-between; background: var(--hot); color: #fff; padding-block: calc(1.5 * var(--u)); }
+    .dialog p:last-child { display: flex; flex-wrap: wrap; gap: calc(3 * var(--u)); }
+    .dialog p:last-child span { border: 3px solid #000; background: #eee; padding: calc(1 * var(--u)) calc(4 * var(--u)); }
+
+    .rain { position: absolute; inset: 0; z-index: -1; }
+    .rain span { position: absolute; inset-block: 0; font-size: calc(8 * var(--u)); transform: translateY(var(--y)); }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .wob { animation: wob .8s steps(1) infinite; }
+      .rain span { animation: fall 6s linear infinite; }
+    }
+    @keyframes wob { 0% { rotate: -3deg; } 50% { rotate: 4deg; } }
+    @keyframes fall { from { transform: translateY(-20%); } to { transform: translateY(105%); } }
+  </style>
+</head>
+<body>
+<main>
+
+  <section class="s">
+    <h1 class="t" style="--w:90;--h:15;--r:-2">ssst.. this page is <b>secret</b></h1>
+    <p class="t stick" style="--w:46;--h:4;--x:2%;--y:calc(1.5 * var(--u))">unregistered feelings 2.0</p>
+    <canvas class="d fakepng" width="90" height="99" style="--w:54;--h:58;--r:3" data-draw="body head smug shades" role="img" aria-label="kucing oren pake kacamata item, lagi nyamar"></canvas>
+    <p class="t" data-wonk="12" style="--w:78;--h:9;--r:3">kok km bisa sampe sini????</p>
+    <p class="t" style="--w:88;--h:5">not supposed 2 be here?? close the tab</p>
+    <p class="t" style="--w:88;--h:5;--r:-1">supposed 2 be here?? scroll.. pelan2</p>
+    <canvas class="d" width="45" height="90" style="--w:12;--h:22" data-draw="down" aria-hidden="true"></canvas>
+  </section>
+
+  <section class="s">
+    <h2 class="t" style="--w:66;--h:8;--r:-3">meet the characters..</h2>
+    <i class="br"></i>
+    <div class="col">
+      <canvas class="d" width="90" height="99" style="--w:46;--h:46" data-draw="body tie head smug" role="img" aria-label="kucing oren pake dasi, muka sok serius"></canvas>
+      <p class="t" style="--w:84;--W:68;--h:6">me.. a serious software engineer</p>
+      <p class="t" style="--w:60;--h:4.5;--r:2">(orange cat. 1 brain cell)</p>
+      <p class="t" style="--w:56;--h:4.5;--r:-1">(sel nya jg mikirin <b>DIA</b>)</p>
+    </div>
+    <canvas class="d turn" width="90" height="45" style="--w:22;--h:14;--W:10;--H:12" data-draw="arrow" aria-hidden="true"></canvas>
+    <div class="col">
+      <canvas class="d sel" width="90" height="99" style="--w:42;--h:50" data-draw="calico" role="img" aria-label="kucing calico pake mahkota, berkilau"></canvas>
+      <div class="pile" style="--w:44;--h:18">
+        <p class="t" data-res="14"><b>DIA</b></p>
+        <canvas class="d stick" width="90" height="45" style="--w:60;--h:28;--x:-18%;--y:-28%" data-draw="ring" aria-hidden="true"></canvas>
+      </div>
+      <p class="t" style="--w:62;--h:5">(nama disensor. rahasia negara)</p>
+    </div>
+  </section>
+
+  <section class="s left pale">
+    <p class="t" style="--w:90;--h:9;--r:1">so i open laptop.. mau kerja.. serius..</p>
+    <div class="pile" style="--w:52;--h:54">
+      <canvas class="d" width="90" height="99" data-draw="body tie head smug" role="img" aria-label="kucing pake dasi di depan laptop"></canvas>
+      <span class="t stick" data-res="30" style="--w:30;--h:22;--x:44%;--y:62%;--r:-6" aria-hidden="true">💻</span>
+    </div>
+    <p class="t" data-res="16" style="--w:84;--h:34;--r:-2">BUT.</p>
+  </section>
+
+  <section class="s hot">
+    <h2 class="t" data-res="12" style="--w:92;--h:60">DIA.</h2>
+    <span class="t stick" data-res="16" style="--w:9;--h:7;--x:4%;--y:calc(100% - 8 * var(--u))" aria-hidden="true">👀</span>
+    <span class="t stick" data-res="16" style="--w:11;--h:7;--x:27%;--y:calc(100% - 8 * var(--u))" aria-hidden="true">👀</span>
+    <span class="t stick" data-res="16" style="--w:13;--h:7;--x:50%;--y:calc(100% - 8 * var(--u))" aria-hidden="true">👀</span>
+    <span class="t stick" data-res="16" style="--w:15;--h:7;--x:73%;--y:calc(100% - 8 * var(--u))" aria-hidden="true">👀</span>
+    <canvas class="d wob" width="90" height="99" style="--w:48;--h:52" data-draw="body head panic sweat" role="img" aria-label="kucing panik, mata melotot"></canvas>
+    <p class="t" data-wonk="16" style="--w:70;--h:11;--r:4">lagi. dan lagi. dan lagi.</p>
+  </section>
+
+  <section class="s left">
+    <h2 class="t" style="--w:80;--h:12;--r:-2">my bad habits (parah)</h2>
+    <span class="t" data-res="24" style="--w:26;--h:40;--r:8" aria-hidden="true">🐒</span>
+    <span class="t" data-res="20" style="--w:18;--h:14;--r:-14" aria-hidden="true">📱</span>
+    <ul class="col">
+      <li class="t" style="--w:90;--h:6;--r:1">buka chat. tutup chat. buka chat lagi</li>
+      <li class="t" style="--w:88;--h:5;--r:-2">ngetik "Oo".. hapus.. ngetik lagi</li>
+      <li class="t" style="--w:84;--h:9;--r:1">kerja 5 menit, melamun <b>50</b> menit</li>
+    </ul>
+    <canvas class="d" width="90" height="54" style="--w:46;--h:24;--r:-4" data-draw="fish" role="img" aria-label="ikan pink punya kaki"></canvas>
+    <p class="t" style="--w:72;--h:5;--r:2">(ini ikan. ga ada hubungannya)</p>
+  </section>
+
+  <section class="s pale">
+    <h2 class="t" style="--w:86;--h:12;--r:-2">DIA bales: <b>"HAHA KENTUT"</b></h2>
+    <p class="t" style="--w:60;--h:5;--r:2">ok. tenang. kita analisa.</p>
+    <i class="br"></i>
+    <canvas class="d wob" width="90" height="99" style="--w:52;--h:56" data-draw="body head panic manyeyes" role="img" aria-label="kucing panik, matanya ada delapan"></canvas>
+    <ul class="col">
+      <li class="t" style="--w:70;--h:9;--r:-3">HAHA = 4 huruf. <b>niat</b></li>
+      <li class="t" style="--w:86;--h:7;--r:2">KENTUT = 6 huruf. <b>effort</b></li>
+      <li class="t" style="--w:80;--h:10;--r:-1">total 10 huruf = <b>10/10</b></li>
+      <li class="t" style="--w:66;--h:8;--r:3">caps lock = <b>passion</b></li>
+      <li class="t" style="--w:78;--h:7;--r:-2">bahas kentut = <b>nyaman</b></li>
+    </ul>
+    <i class="br"></i>
+    <p class="t" style="--w:90;--h:9">atau DIA cuma ketawa krn kentut.</p>
+    <p class="t" data-wonk="10" style="--w:44;--h:8;--r:-5">(ga mungkin)</p>
+  </section>
+
+  <section class="s">
+    <p class="t" data-wonk="14" style="--w:50;--h:13;--r:-4">hasilnya????</p>
+    <h2 class="t" data-wonk="8" style="--w:78;--h:17">im so very</h2>
+    <p class="t" data-res="14" style="--w:92;--h:42;--r:-1"><b>SUKA</b></p>
+    <canvas class="d" width="90" height="45" style="--w:86;--h:11" data-draw="scribble" aria-hidden="true"></canvas>
+    <canvas class="d" width="90" height="99" style="--w:56;--h:56" data-draw="body head cry" role="img" aria-label="kucing nangis, mata berkaca-kaca"></canvas>
+    <p class="t" style="--w:66;--h:5;--r:2">(bukan typo. emang se-SUKA itu)</p>
+  </section>
+
+  <section class="s hot">
+    <h2 class="t" style="--w:84;--h:13;--r:-2">seberapa suka??</h2>
+    <p class="t" data-res="16" style="--w:60;--h:14;--r:3">segini:</p>
+    <i class="br"></i>
+    <canvas class="d" width="90" height="99" style="--w:40;--h:124;--W:146;--H:40" data-draw="body tie head smug" role="img" aria-label="kucing yang sama tapi ditarik panjaaaang banget"></canvas>
+    <p class="t" style="--w:78;--h:5;--r:1">(not to scale. aslinya lebih)</p>
+  </section>
+
+  <section class="s right pale">
+    <h2 class="t" data-res="26" data-wonk="5" style="--w:88;--h:30;--r:2">but WHY????</h2>
+    <span class="t stick" data-res="16" style="--w:7;--h:7;--x:3%;--y:calc(1 * var(--u));--r:-40" aria-hidden="true">❓</span>
+    <span class="t stick" data-res="16" style="--w:7;--h:7;--x:24%;--y:calc(100% - 8 * var(--u));--r:-17" aria-hidden="true">❓</span>
+    <span class="t stick" data-res="16" style="--w:7;--h:7;--x:47%;--y:calc(1 * var(--u));--r:6" aria-hidden="true">❓</span>
+    <span class="t stick" data-res="16" style="--w:7;--h:7;--x:69%;--y:calc(100% - 8 * var(--u));--r:29" aria-hidden="true">❓</span>
+    <span class="t stick" data-res="16" style="--w:7;--h:7;--x:89%;--y:calc(1 * var(--u));--r:52" aria-hidden="true">❓</span>
+    <canvas class="d" width="90" height="99" style="--w:54;--h:56" data-draw="legs body coat head smug glasses" role="img" aria-label="kucing yang sama, pake jas lab dan kacamata, kakinya kebanyakan"></canvas>
+    <p class="t" style="--w:76;--h:9;--r:-2">so i asked <b>SCIENCE</b></p>
+    <p class="t" style="--w:68;--h:5">(ini jg aku. tp pake kacamata)</p>
+    <p class="t" style="--w:58;--h:5;--r:-3">(kakinya banyak. jgn tanya)</p>
+  </section>
+
+  <section class="s">
+    <h2 class="t" style="--w:80;--h:11;--r:-2">my brain rn (live)</h2>
+    <i class="br"></i>
+    <canvas class="d" width="135" height="99" style="--w:84;--h:60;--W:56;--H:42" data-draw="brain" role="img" aria-label="gambar otak pink, ada nomor 1 sampai 4"></canvas>
+    <ol class="col">
+      <li class="t" style="--w:86;--h:6">1. pabrik dopamin: buka 24 jam</li>
+      <li class="t" style="--w:88;--h:7;--r:-1">2. bagian hadiah: hadiahnya <b>DIA</b></li>
+      <li class="t" style="--w:70;--h:6;--r:1">3. bagian takut: lagi cuti</li>
+      <li class="t" style="--w:76;--h:9">4. bagian mikir: <b>TUTUP</b></li>
+    </ol>
+    <p class="fine" lang="en">In real words: the ventral tegmental area (1) and caudate (2) get busier. The amygdala (3) and parts of the right prefrontal cortex (4) get quieter. Quieter, not off, i can still do my job. Brain not to scale, it was made in paint.</p>
+  </section>
+
+  <section class="s pale">
+    <div class="dialog">
+      <p><span>otak.exe</span><span aria-hidden="true">x</span></p>
+      <p>otak.exe ga bisa dibuka karena lagi dipake sama <b>DIA</b></p>
+      <p><span>ok</span><span>ok tapi sedih</span></p>
+    </div>
+    <canvas class="d" width="90" height="99" style="--w:42;--h:44;--r:176" data-draw="body head huh" role="img" aria-label="kucing kebalik"></canvas>
+    <p class="t" data-wonk="8" style="--w:62;--h:8;--r:-3">(restart ga ngaruh)</p>
+  </section>
+
+  <section class="s">
+    <h2 class="t" style="--w:88;--h:9;--r:1">today's thoughts (n=1) (its me)</h2>
+    <i class="br"></i>
+    <canvas class="d" width="90" height="90" style="--w:62;--h:54" data-draw="pie" role="img" aria-label="diagram lingkaran asal-asalan, hampir semuanya pink"></canvas>
+    <ul class="col">
+      <li class="t" data-res="24" style="--w:60;--h:18;--r:-3"><b>DIA</b> 97%</li>
+      <li class="t" style="--w:34;--h:7;--r:3">makan 2%</li>
+      <li class="t" style="--w:62;--h:5">kerja 1% (maaf client)</li>
+    </ul>
+  </section>
+
+  <section class="s">
+    <p class="t" style="--w:78;--h:8;--r:-2">ok but the <b>REAL</b> number..</p>
+    <i class="br"></i>
+    <figure class="clean" lang="en">
+      <h2>People in love spent 65% of their waking hours thinking about that person</h2>
+      <p class="sub">Self-reported share of waking hours, 20 people in love</p>
+      <div class="bar" aria-hidden="true"><i style="width:65%"></i><i style="width:35%"></i></div>
+      <div class="keys">
+        <p style="width:65%"><strong>65%</strong>Thinking about that person</p>
+        <p style="width:35%"><strong>35%</strong>Everything else</p>
+      </div>
+      <p>Awake for 16 hours? That is about 10 hours and 24 minutes.</p>
+      <figcaption>Source: <a href="https://doi.org/10.1027/0269-8803/a000071" target="_blank" rel="noopener">Langeslag, van der Veen &amp; Fekkes (2012)</a>, Journal of Psychophysiology</figcaption>
+    </figure>
+    <i class="br"></i>
+    <canvas class="d" width="90" height="99" style="--w:34;--h:36" data-draw="body head huh" role="img" aria-label="kucing bingung"></canvas>
+    <p class="t" data-wonk="9" style="--w:53;--h:13;--r:-3">jadi aku.. <b>NORMAL</b>????</p>
+  </section>
+
+  <section class="s pale">
+    <h2 class="t" style="--w:88;--h:10;--r:-1">what i feel (dalam 1 menit)</h2>
+    <canvas class="d wob" width="90" height="99" style="--w:78;--h:40;--W:58;--H:36;--k:-8" data-draw="body head love" role="img" aria-label="kucing matanya jadi hati, ngiler"></canvas>
+    <ul class="col">
+      <li class="t" style="--w:74;--h:8;--r:-3">jantung: dug dug dug <b>DUG</b></li>
+      <li class="t" style="--w:58;--h:6;--r:2">perut: kupu2. banyak.</li>
+      <li class="t" style="--w:36;--h:9;--r:-2">muka: 🍅</li>
+      <li class="t" style="--w:54;--h:8;--r:3">tangan: 💦💦💦</li>
+      <li class="t" style="--w:78;--h:9">otak: <b>404 not found</b></li>
+    </ul>
+    <p class="t" data-wonk="16" style="--w:90;--h:10;--r:1">happy. takut. laper. happy lagi.</p>
+  </section>
+
+  <section class="s left">
+    <h2 class="t" style="--w:80;--h:11;--r:2">what went wrong..</h2>
+    <span class="t" data-res="28" style="--w:40;--h:32;--r:-5" aria-hidden="true">🙈</span>
+    <ul class="col">
+      <li class="row"><canvas class="d" width="45" height="45" style="--w:9;--h:9" data-draw="cross" aria-hidden="true"></canvas><span class="t" style="--w:76;--h:6">overthinking 1 emoji 3 jam</span></li>
+      <li class="row"><canvas class="d" width="45" height="45" style="--w:9;--h:9" data-draw="cross" aria-hidden="true"></canvas><span class="t" style="--w:60;--h:9;--r:-2">latihan kentut</span></li>
+      <li class="row"><canvas class="d" width="45" height="45" style="--w:9;--h:9" data-draw="cross" aria-hidden="true"></canvas><span class="t" style="--w:78;--h:6;--r:1">pura2 ga liat. padahal <b>LIAT</b></span></li>
+    </ul>
+  </section>
+
+  <section class="s right">
+    <h2 class="t" style="--w:88;--h:11;--r:-1">the right way (ini serius)</h2>
+    <canvas class="d" width="90" height="99" style="--w:48;--h:50" data-draw="body tie head smug glasses" role="img" aria-label="kucing pake dasi dan kacamata, muka bijak"></canvas>
+    <ul class="col">
+      <li class="row"><canvas class="d" width="45" height="45" style="--w:9;--h:9" data-draw="tick" aria-hidden="true"></canvas><span class="t" style="--w:78;--h:6">say hi. normal. kayak manusia</span></li>
+      <li class="row"><canvas class="d" width="45" height="45" style="--w:9;--h:9" data-draw="tick" aria-hidden="true"></canvas><span class="t" style="--w:74;--h:8;--r:1">jujur. jangan kode2 terus</span></li>
+      <li class="row"><canvas class="d" width="45" height="45" style="--w:9;--h:9" data-draw="tick" aria-hidden="true"></canvas><span class="t" style="--w:78;--h:7;--r:-1">DIA says no = <b>NO</b>. tetep baik</span></li>
+    </ul>
+  </section>
+
+  <section class="s pale">
+    <p class="t" style="--w:32;--h:6;--r:-6">trick 1</p>
+    <h2 class="t" data-res="22" style="--w:92;--h:26">TANYA BALIK</h2>
+    <span class="t" data-res="12" style="--w:12;--h:14" aria-hidden="true">🦜</span>
+    <span class="t" data-res="18" style="--w:28;--h:20;--r:-9" aria-hidden="true">🦜</span>
+    <span class="t" data-res="26" style="--w:28;--h:44;--r:6" aria-hidden="true">🦜</span>
+    <div class="pile" style="--w:56;--h:32">
+      <canvas class="d" width="90" height="54" data-draw="bubble" aria-hidden="true"></canvas>
+      <p class="t stick" style="--w:44;--h:7;--x:11%;--y:30%;--r:-3">terus?? terus???</p>
+    </div>
+    <p class="t" style="--w:90;--h:6;--r:1">follow up questions = people like u <b>more</b></p>
+  </section>
+
+  <section class="s">
+    <p class="t" style="--w:32;--h:6;--r:4">trick 2</p>
+    <p class="t" style="--w:88;--h:6;--r:-1">abis ngobrol, orang suka sama kamu..</p>
+    <h2 class="t" style="--w:92;--h:18"><b>MORE</b> than u think</h2>
+    <canvas class="d fakepng" width="90" height="99" style="--w:42;--h:48;--k:6" data-draw="body head huh" role="img" aria-label="kucing bingung ga percaya"></canvas>
+    <canvas class="d" width="90" height="99" style="--w:42;--h:52" data-draw="calico" role="img" aria-label="kucing calico senyum"></canvas>
+  </section>
+
+  <section class="s pale">
+    <p class="t" style="--w:32;--h:6;--r:-3">trick 3</p>
+    <h2 class="t" style="--w:92;--h:11">ur salting is <b>LESS</b> obvious than u think</h2>
+    <canvas class="d wob" width="90" height="99" style="--w:56;--h:58" data-draw="body tie head melt panic sweat" role="img" aria-label="kucing panik keringetan sampe meleleh, jelas banget salting"></canvas>
+    <p class="t" style="--w:64;--h:6;--r:3">(still a lil obvious tho)</p>
+  </section>
+
+  <section class="s">
+    <h2 class="t" style="--w:86;--h:9;--r:-2">proof (beneran. bisa diklik)</h2>
+    <i class="br"></i>
+    <figure class="clean" lang="en">
+      <table>
+        <thead><tr><th scope="col">Finding</th><th scope="col">Who was studied</th><th scope="col">Source</th></tr></thead>
+        <tbody>
+          <tr><td>Looking at a photo of the person they love activated dopamine-rich reward areas, including the ventral tegmental area and caudate.</td><td>17 people newly in love</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/15928068/" target="_blank" rel="noopener">Aron et al. 2005</a></td></tr>
+          <tr><td>The amygdala and parts of the right prefrontal cortex got quieter while they looked at their partner.</td><td>17 people deeply in love</td><td><a href="https://doi.org/10.1097/00001756-200011270-00046" target="_blank" rel="noopener">Bartels &amp; Zeki 2000</a></td></tr>
+          <tr><td>New love came with fewer serotonin transporters on blood platelets than in controls, similar to people with untreated OCD.</td><td>3 groups of 20</td><td><a href="https://www.cambridge.org/core/journals/psychological-medicine/article/alteration-of-the-platelet-serotonin-transporter-in-romantic-love/9599BA293019DFA6D05B315803B6D2A7" target="_blank" rel="noopener">Marazziti et al. 1999</a></td></tr>
+          <tr><td>People who ask more questions, especially follow-up questions, are better liked.</td><td>3 studies, including speed dating</td><td><a href="https://www.hks.harvard.edu/centers/cpl/publications/it-doesnt-hurt-ask-question-asking-increases-liking" target="_blank" rel="noopener">Huang et al. 2017</a></td></tr>
+          <tr><td>After a conversation, people underestimate how much the other person liked them.</td><td>Strangers, dorm mates, workshop groups</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/30183512/" target="_blank" rel="noopener">Boothby et al. 2018</a></td></tr>
+          <tr><td>People overestimate how many others notice their embarrassing T-shirt.</td><td>T-shirt wearers and observers</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/10707330/" target="_blank" rel="noopener">Gilovich et al. 2000</a></td></tr>
+        </tbody>
+      </table>
+      <figcaption>The brain and blood samples are small. They describe people in love on average, not this cat specifically.</figcaption>
+    </figure>
+    <i class="br"></i>
+    <canvas class="d" width="90" height="54" style="--w:36;--h:22;--r:5" data-draw="fish" role="img" aria-label="ikan yang tadi, balik lagi"></canvas>
+    <p class="t" style="--w:46;--h:8;--r:-3">ikan: setuju</p>
+  </section>
+
+  <section class="s">
+    <h2 class="t" style="--w:80;--h:12;--r:2">before / <b>after</b></h2>
+    <i class="br"></i>
+    <table class="ugly">
+      <thead><tr><td></td><th scope="col">before DIA</th><th scope="col">after DIA</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">kerja</th><td>fokus</td><td>fokus. ke <b>DIA</b></td></tr>
+        <tr><th scope="row">tidur</th><td>jam 10 pm</td><td>jam 10.. am</td></tr>
+        <tr><th scope="row">lagu</th><td>classical</td><td>whatever <b>shes</b> listening</td></tr>
+        <tr><th scope="row">otak</th><td>200 OK</td><td>404</td></tr>
+        <tr><th scope="row">happy</th><td>6/10</td><td><b>11/10</b> 📈</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="s hot">
+    <div class="rain" aria-hidden="true"></div>
+    <p class="t" data-res="24" data-wonk="5" style="--w:76;--h:18;--r:-4">SO YEAH..</p>
+    <h2 class="t" data-res="18" style="--w:92;--h:34">aku <b>SUKA</b></h2>
+    <canvas class="d wob" width="90" height="99" style="--w:42;--h:48" data-draw="body tie head love" role="img" aria-label="kucing pake dasi joget, mata hati"></canvas>
+    <canvas class="d wob" width="90" height="99" style="--w:42;--h:52" data-draw="calico" role="img" aria-label="kucing calico bermahkota ikut joget"></canvas>
+    <canvas class="d wob" width="90" height="54" style="--w:46;--h:26" data-draw="fish" role="img" aria-label="ikan juga diundang"></canvas>
+    <i class="br"></i>
+    <p class="t" style="--w:74;--h:8;--r:2">klo km <b>DIA</b>.. hai.</p>
+    <p class="t" style="--w:76;--h:5;--r:-1">ok bye. jangan bilang siapa2</p>
+  </section>
+
+</main>
+
+<script>
+  const HOT = '#e00a70', PINK = '#ff9cc6', FUR = '#f7b267', TEAR = '#bfe6ff', DARK = '#7a1030', GOLD = '#ffd94a', SOOT = '#4a3f45'
+  const dot = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0z`
+  const heart = (x, y) => `M${x} ${y + 16}c-30 -18 -18 -40 0 -24c18 -16 30 6 0 24z`
+
+  // outlines both cats share
+  const HEAD = 'M36 66L28 12L68 36C88 29 112 30 132 37L172 10L165 66C180 96 170 130 142 144C116 156 82 155 58 143C28 128 22 94 36 66Z'
+  const BODY = 'M62 140C42 160 36 196 42 216L160 215C166 192 158 162 138 140Z'
+  const TAIL = 'M148 206C186 210 200 172 184 146C180 140 170 146 174 154C182 174 170 190 148 188Z'
+  const PAWS = 'M72 216C70 200 92 199 94 216M110 216C109 200 131 201 131 215'
+  const EARS = 'M40 46L37 26L57 38ZM146 39L163 24L158 47Z'
+  const NOSE = 'M94 104L108 104L101 112Z'
+
+  // every part is a list of [path, fill, line width, line colour], animals live in a 200x220 space
+  const art = {
+    legs: [
+      ['M56 176L18 156L6 214M56 196L36 186L28 217M150 186L186 170L195 216', null, 17],
+      ['M56 176L18 156L6 214M56 196L36 186L28 217M150 186L186 170L195 216', null, 8, FUR],
+    ],
+    melt: [
+      ['M42 128C38 170 58 174 58 140ZM80 146C78 198 102 200 100 148ZM122 146C122 180 142 178 140 142Z', FUR, 0],
+      ['M42 132C38 170 58 174 58 143M80 151C78 198 102 200 100 152M122 151C122 180 142 178 140 145'],
+    ],
+    manyeyes: [
+      [dot(101, 58, 11) + dot(40, 120, 9) + dot(161, 120, 9) + dot(78, 176, 12) + dot(124, 184, 9) + dot(100, 204, 7), '#fff'],
+      [dot(103, 60, 3) + dot(38, 121, 3) + dot(163, 119, 3) + dot(81, 178, 4) + dot(122, 182, 3) + dot(100, 205, 2), '#000'],
+    ],
+    fish: [
+      ['M74 90L70 113L56 113M110 88L114 113L130 113', null, 6],
+      ['M20 60C50 14 120 14 146 54L186 22L181 98L146 68C120 106 50 106 20 60Z', PINK],
+      [dot(54, 52, 10), '#fff'],
+      [dot(51, 54, 3), '#000'],
+      ['M25 68C34 75 42 73 46 66M84 40C94 52 94 68 84 80'],
+    ],
+    ring: [['M22 54C10 20 90 6 140 13C196 22 196 74 140 86C80 98 14 90 14 52C16 26 70 14 126 6', null, 8, HOT]],
+    scribble: [['M8 60C28 8 46 104 68 42C86 4 96 110 118 50C136 10 150 102 170 48C178 30 188 64 193 38', null, 10, HOT]],
+    body: [
+      [TAIL, FUR],
+      [BODY, FUR],
+      [PAWS],
+    ],
+    head: [
+      [HEAD, FUR],
+      [EARS, PINK, 0],
+      ['M92 35L94 52M102 34L102 57M112 35L110 51M34 104L6 98M34 114L8 121M168 104L194 96M168 114L193 121'],
+      [NOSE, HOT],
+    ],
+    smug: [
+      ['M62 88a10 11 0 0 0 19 -2zM122 86a10 11 0 0 0 19 2z', '#000'],
+      ['M52 89L90 84M114 84L152 89M54 72L86 68M116 62L148 70M78 124C92 135 114 134 128 116'],
+    ],
+    panic: [
+      [dot(70, 88, 19) + dot(132, 88, 19), '#fff'],
+      [dot(73, 90, 4) + dot(129, 90, 4), '#000'],
+      ['M80 124C84 116 120 114 124 124C128 146 78 148 80 124Z', DARK],
+      ['M46 60L74 54M128 54L156 62'],
+    ],
+    cry: [
+      [dot(70, 90, 19) + dot(132, 90, 19), '#000'],
+      [dot(63, 82, 7) + dot(125, 82, 7) + dot(78, 99, 4) + dot(140, 99, 4), '#fff', 0],
+      ['M58 108C50 126 52 142 61 143C72 140 71 122 68 110ZM136 110C131 126 133 143 142 143C151 139 149 120 146 108Z', TEAR, 3],
+      ['M48 72L80 58M122 58L154 72M84 132C90 121 95 121 101 128C108 121 114 121 120 132'],
+    ],
+    love: [
+      [heart(70, 88) + heart(132, 88), HOT],
+      ['M78 120C90 128 114 128 126 119C124 148 82 150 78 120Z', DARK],
+      ['M90 138C98 128 110 130 114 138C108 146 96 146 90 138Z', PINK, 0],
+      ['M125 128C134 140 132 156 125 156C118 154 119 140 125 128Z', TEAR, 3],
+    ],
+    huh: [
+      [dot(70, 88, 19) + dot(132, 90, 11), '#fff'],
+      [dot(74, 86, 6) + dot(130, 90, 4), '#000'],
+      ['M94 128C100 119 112 123 110 130C108 139 94 139 94 128Z', DARK],
+      ['M50 60C60 49 78 51 87 60M118 72L150 67'],
+    ],
+    tie: [['M92 144L112 144L108 162L116 200L102 213L88 200L96 162Z', HOT]],
+    coat: [
+      ['M62 140C42 160 36 196 42 216L92 216L101 150L112 216L160 215C166 192 158 162 138 140Z', '#fff'],
+      ['M52 184L78 184L77 202L53 202Z', '#fff', 3],
+    ],
+    shades: [
+      ['M34 74L172 74L172 86L164 86L164 100L156 106L122 106L114 100L110 86L94 86L90 100L82 106L48 106L42 100L42 86L34 86Z', '#000'],
+      ['M56 82L66 82L58 96L50 94ZM128 82L138 82L130 96L122 94Z', '#fff', 0],
+    ],
+    glasses: [[dot(70, 88, 24) + dot(132, 88, 24) + 'M94 86L108 86M46 84L28 78M156 84L174 78', null, 7]],
+    sweat: [['M182 34C170 54 172 68 183 68C194 66 192 50 182 34ZM18 40C8 56 10 68 19 68C28 66 26 52 18 40Z', TEAR, 3]],
+    calico: [
+      [TAIL, SOOT],
+      [BODY, '#fff', 0],
+      ['M62 140C48 154 40 176 40 196C58 200 74 186 74 166C74 154 70 146 62 140Z', FUR, 0],
+      ['M138 140C150 150 158 166 161 184C146 190 128 178 128 160C128 150 132 144 138 140Z', SOOT, 0],
+      [BODY],
+      [PAWS, '#fff'],
+      [HEAD, '#fff', 0],
+      ['M36 66L28 12L68 36C84 31 90 30 98 31C100 52 92 66 78 70C60 76 48 84 30 96C27 86 30 76 36 66Z', FUR, 0],
+      ['M116 33C122 34 128 36 132 37L172 10L165 66C169 74 171 82 171 90C156 88 150 74 140 70C126 64 114 52 116 33Z', SOOT, 0],
+      [HEAD],
+      [EARS, PINK, 0],
+      ['M34 104L6 98M34 114L8 121M168 104L194 96M168 114L193 121'],
+      [dot(50, 116, 9) + dot(152, 116, 9), PINK, 0],
+      [dot(70, 92, 10) + dot(132, 92, 10), '#000'],
+      [dot(66, 87, 5) + dot(128, 87, 5), '#fff', 0],
+      [NOSE, HOT],
+      ['M84 120C90 130 98 128 101 118C104 128 112 130 118 120'],
+      ['M80 36L74 8L90 20L101 4L113 20L128 8L122 36Z', GOLD],
+      ['M12 44L16 56L26 60L16 64L12 76L8 64L2 60L8 56ZM186 40L190 53L198 58L190 63L186 76L182 63L174 58L182 53Z', GOLD, 3],
+    ],
+    brain: [
+      ['M148 148C156 170 160 190 156 215L184 213C182 188 186 170 192 148Z', PINK],
+      ['M200 146C232 144 252 160 242 178C228 196 194 188 188 168Z', '#ff7fb4'],
+      ['M52 128C20 120 14 82 40 66C40 38 78 22 104 32C126 12 170 12 188 30C220 22 254 44 256 72C284 84 284 122 258 134C254 154 222 162 204 150C186 164 150 160 138 148C112 160 66 156 52 128Z', '#ffc0da'],
+      ['M74 74C84 62 92 88 106 74C116 64 122 84 132 72M150 48C160 64 176 44 188 60C198 72 214 56 224 70M70 122C82 110 88 130 100 120M196 104C212 90 222 114 244 102M108 46C116 58 128 48 134 56M170 88C178 100 186 84 194 92', null, 4],
+      [dot(170, 162, 16) + dot(144, 98, 16) + dot(122, 138, 16) + dot(48, 94, 16), '#fff'],
+      ['M165 157l6 -5l0 19M138 94c0 -8 12 -8 12 0c0 5 -10 8 -12 13l13 0M116 130c14 -4 14 8 2 8c14 0 12 14 -3 9M51 104l0 -19l-10 13l14 0', null, 5, HOT],
+    ],
+    pie: [
+      ['M100 14C150 12 188 52 186 100C188 150 148 188 98 186C48 188 12 148 14 98C12 50 52 12 100 14Z', HOT],
+      ['M100 100L100 14L110.8 14.7Z', '#fff', 2],
+      ['M100 100L110.8 14.7L116.1 15.5Z', '#000', 2],
+    ],
+    bubble: [['M14 20C50 6 150 8 186 18C198 50 192 78 182 86C150 96 96 94 74 92L30 114L46 90C30 90 14 84 10 72C4 50 8 34 14 20Z', '#fff']],
+    arrow: [['M8 62C40 30 70 84 104 52C130 28 152 46 184 46M154 22L188 46L158 76', null, 9]],
+    down: [['M50 8C20 50 84 80 48 120C36 140 54 160 50 186M22 156L50 190L80 154', null, 9]],
+    tick: [['M12 54L38 86L90 12', null, 14, HOT]],
+    cross: [['M16 14L84 88M86 12L14 84', null, 14, HOT]],
+  }
+
+  for (const canvas of document.querySelectorAll('[data-draw]')) {
+    const ctx = canvas.getContext('2d')
+    ctx.scale(.45, .45)
+    ctx.lineCap = ctx.lineJoin = 'round'
+    for (const part of canvas.dataset.draw.split(' ')) {
+      for (const [d, fill, width = 5, ink = '#000'] of art[part]) {
+        const path = new Path2D(d)
+        if (fill) { ctx.fillStyle = fill; ctx.fill(path) }
+        if (width) { ctx.lineWidth = width; ctx.strokeStyle = ink; ctx.stroke(path) }
+      }
+    }
+  }
+
+  // redraw text as a small image so css can squash it like a corner drag in paint
+  for (const el of document.querySelectorAll('.t')) {
+    const font = `bold ${el.dataset.res ?? 52}px Arial, Helvetica, sans-serif`
+    const canvas = document.createElement('canvas')
+    const ctx = canvas.getContext('2d')
+    ctx.font = font
+    const wonk = Number(el.dataset.wonk ?? 0) // how many pixels a letter may hop
+    const letters = [...el.childNodes].flatMap(node => {
+      const color = getComputedStyle(node.nodeType === Node.ELEMENT_NODE ? node : el).color
+      return [...node.textContent].map(text => ({ text, color, size: ctx.measureText(text) }))
+    })
+    const up = Math.max(...letters.map(letter => letter.size.actualBoundingBoxAscent))
+    const down = Math.max(...letters.map(letter => letter.size.actualBoundingBoxDescent))
+    canvas.width = Math.ceil(letters.reduce((sum, letter) => sum + letter.size.width, 0)) + 2
+    canvas.height = Math.ceil(up + down) + 2 + 2 * wonk
+    ctx.font = font // resizing a canvas resets its font
+    let x = 1
+    for (const letter of letters) {
+      const hop = (Math.random() * 2 - 1) * wonk
+      const tilt = hop * .02
+      ctx.setTransform(Math.cos(tilt), Math.sin(tilt), -Math.sin(tilt), Math.cos(tilt), x, up + 1 + wonk + hop)
+      ctx.fillStyle = letter.color
+      ctx.fillText(letter.text, 0, 0)
+      x += letter.size.width
+    }
+    canvas.setAttribute('aria-hidden', 'true')
+    el.innerHTML = `<span class="sr">${el.innerHTML}</span>`
+    el.append(canvas)
+  }
+
+  const drops = [...'💗🎉💸🐈🐱💖🐟']
+  for (let i = 0; i < 20; i++) {
+    const drop = document.createElement('span')
+    drop.textContent = drops[i % drops.length]
+    drop.style.cssText = `left:${Math.random() * 95}%;--y:${Math.random() * 95}%;animation-delay:${-Math.random() * 6}s`
+    document.querySelector('.rain').append(drop)
+  }
+</script>
+</body>
+</html>

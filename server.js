@@ -7,7 +7,8 @@ const root = __dirname;
 const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2' };
 
 http.createServer((request, response) => {
-  const requested = request.url === '/' ? '/index.html' : request.url.split('?')[0];
+  const url = request.url.split('?')[0];
+  const requested = path.extname(url) ? url : `${url}/index.html`;
   const filePath = path.join(root, requested);
   if (!filePath.startsWith(root)) {
     response.writeHead(403); response.end('Forbidden'); return;

@@ -38,6 +38,24 @@
         ],
         "createdAt": "2026-12-17T06:35:54.912Z",
         "reason": "Claude: the 44px element is the panel close button, absolutely positioned top-right beside the h2, not a decorative tile"
+      },
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "files": [
+          "veryverysecretpage/index.html"
+        ],
+        "createdAt": "2026-12-26T15:38:49.028Z",
+        "reason": "Claude decided: the user's brief asks for one default bold black sans font for everything"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "veryverysecretpage/index.html"
+        ],
+        "createdAt": "2026-12-26T15:38:49.255Z",
+        "reason": "Claude decided: false positive, .s has padding calc(9*var(--u)) calc(4*var(--u)), at least 14px at 360px wide, which the static read cannot resolve"
       }
     ]
   }
