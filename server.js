@@ -4,7 +4,7 @@ const path = require('path');
 
 const port = Number(process.env.PORT || 3000);
 const root = __dirname;
-const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2' };
+const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.mp4': 'video/mp4' };
 
 http.createServer((request, response) => {
   const url = request.url.split('?')[0];

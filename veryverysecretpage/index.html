@@ -88,6 +88,37 @@
     .rain { position: absolute; inset: 0; z-index: -1; }
     .rain span { position: absolute; inset-block: 0; font-size: calc(8 * var(--u)); transform: translateY(var(--y)); }
 
+    /* the lily. in here --u is 1/100 of the video's width, so the tag stays tied to the bow */
+    .night { display: grid; grid-template-columns: 100%; background: #000; color: #fff; gap: 0; padding: calc(3 * var(--u)) 0; }
+    .night b { color: #ff9cc6; }
+    .lily { --u: min(.84cqw, .4svh); grid-area: 2 / 1; justify-self: center; position: relative; width: calc(100 * var(--u)); margin-block: calc(-4 * var(--u)) calc(-8 * var(--u)); }
+    .lily video { display: block; width: 100%; height: auto; }
+    .tag {
+      color: #000; rotate: -5deg; transform-origin: 50% calc(-8 * var(--u));
+      background: #fff; border: calc(.8 * var(--u)) solid var(--hot); padding: calc(3 * var(--u)) calc(4 * var(--u));
+    }
+    .tag::before { content: ""; position: absolute; bottom: 100%; left: 50%; width: calc(.8 * var(--u)); height: calc(8 * var(--u)); background: var(--hot); }
+    .tag b { color: var(--hot); }
+
+    /* formulas: above and below the lily on phones, left and right of it on wide screens. .tiny sits beside the stems on phones,
+       .side beside the flowers on phones and beside the stems on wide screens. .bare ones have no label */
+    .maths, .tiny, .side { z-index: 1; pointer-events: none; display: flex; flex-wrap: wrap; justify-content: space-evenly; gap: calc(2 * var(--u)) 0; }
+    .maths li, .tiny li { gap: calc(.7 * var(--u)); }
+    .tiny { grid-area: 2 / 1; place-self: end start; flex-flow: column; row-gap: calc(1.4 * var(--u)); padding: calc(2 * var(--u)) calc(1 * var(--u)); }
+    .side { grid-area: 2 / 1; place-self: start; flex-flow: column; height: min(62cqw, 30svh); padding-inline: calc(1 * var(--u)); }
+    .lily ~ .tiny, .lily ~ .side { justify-self: end; }
+    .bare { color: #d9b3c4; }
+    @media (min-aspect-ratio: 1/1) {
+      .night { grid-template: 1fr auto / minmax(0, 1fr) auto minmax(0, 1fr); padding: 0; }
+      .lily { --u: .5625svh; grid-area: 1 / 2 / 3; margin: 0; }
+      .maths, .tiny { --u: min(.47cqw - .265svh, .62svh); }
+      .maths { grid-area: 1 / 1; align-self: stretch; align-content: space-evenly; }
+      .tiny { grid-area: 2 / 1; justify-self: stretch; flex-flow: wrap; }
+      .side { --u: .5625svh; grid-area: 1 / 2 / 3; align-self: end; height: 40svh; }
+      .lily ~ .maths { grid-area: 1 / 3; }
+      .lily ~ .tiny { grid-area: 2 / 3; justify-self: stretch; }
+    }
+
     @media (prefers-reduced-motion: no-preference) {
       .wob { animation: wob .8s steps(1) infinite; }
       .rain span { animation: fall 6s linear infinite; }
@@ -371,6 +402,96 @@
     <p class="t" style="--w:76;--h:5;--r:-1">ok bye. jangan bilang siapa2</p>
   </section>
 
+  <section class="s night">
+    <ul class="maths">
+      <li class="col"><span class="t formula" style="--w:56.0;--h:4.9;--W:86.0;--H:7.5;--r:-2">mekar = x³(6x² − 15x + 10)</span><span class="t" style="--w:28;--h:3;--W:52;--H:5.5;--r:2"><b>cara mekar. pelan2</b></span></li>
+      <li class="col"><span class="t formula" style="--w:35.0;--h:7.7;--W:60.0;--H:13.1;--r:3">u<sup>a</sup> × (1 − u)<sup>b</sup></span><span class="t" style="--w:22;--h:3;--W:42;--H:5.5;--r:-3"><b>bentuk kelopak</b></span></li>
+      <li class="bare"><span class="t formula" style="--w:12.4;--h:2.8;--W:13.7;--H:3.1;--r:-3">sin<sup>0.7</sup>(πu<sup>0.8</sup>)</span></li>
+      <li class="bare"><span class="t formula" style="--w:17.6;--h:2.8;--W:19.4;--H:3.1;--r:1">∂p/∂u × ∂p/∂v</span></li>
+      <li class="bare"><span class="t formula" style="--w:19.7;--h:2.8;--W:21.6;--H:3.1;--r:-2">0.35 + 1.25t<sup>1.5</sup></span></li>
+      <li class="bare"><span class="t formula" style="--w:23.0;--h:2.8;--W:25.3;--H:3.1;--r:4">6 × 60° = 360°</span></li>
+      <li class="col"><span class="t formula" style="--w:20.2;--h:3.5;--W:28.3;--H:4.9;--r:2">A + (B − A)x</span><span class="t" style="--w:22.2;--h:2.4;--W:31.1;--H:3.4;--r:-2"><b>campur warna</b></span></li>
+      <li class="col"><span class="t formula" style="--w:14.4;--h:3.5;--W:20.1;--H:4.9;--r:-1">t²(3 − 2t)</span><span class="t" style="--w:17.1;--h:2.4;--W:23.9;--H:3.4;--r:1"><b>gradasi halus</b></span></li>
+      <li class="col"><span class="t formula" style="--w:29.6;--h:3.5;--W:41.4;--H:4.9;--r:4;color:rgb(248, 130, 162)">rgb(248, 130, 162)</span><span class="t" style="--w:10.8;--h:2.4;--W:15.1;--H:3.4;--r:-4"><b>pink nya</b></span></li>
+      <li class="col"><span class="t formula" style="--w:92.0;--h:5.8;--W:100.0;--H:6.4;--r:1">(1−t)³A + 3t(1−t)²B + 3t²(1−t)C + t³D</span><span class="t" style="--w:30;--h:3;--W:54;--H:5.5;--r:-1"><b>lengkungan tangkai</b></span></li>
+      <li class="bare"><span class="t formula" style="--w:90.0;--h:3.6;--W:99.0;--H:4.0;--r:-1">½(2b + (c − a)f + (2a − 5b + 4c − d)f² + (3b − a − 3c + d)f³)</span></li>
+      <li class="col"><span class="t formula" style="--w:14.6;--h:3.5;--W:20.4;--H:4.9;--r:-2">e<sup>−(v/0.045)²</sup></span><span class="t" style="--w:26.4;--h:2.4;--W:37.0;--H:3.4;--r:2"><b>garis tengah kelopak</b></span></li>
+      <li class="col"><span class="t formula" style="--w:24.2;--h:3.5;--W:33.9;--H:4.9;--r:3">0.62|v|<sup>1.5</sup> + 0.6u<sup>1.2</sup></span><span class="t" style="--w:30;--h:2.4;--W:42.0;--H:3.4;--r:-3"><b>makin pinggir makin pink</b></span></li>
+      <li class="col"><span class="t formula" style="--w:25.7;--h:3.5;--W:36.0;--H:4.9;--r:1;background:rgb(208, 26, 92);outline:calc(.8 * var(--u)) solid rgb(208, 26, 92)">rgb(208, 26, 92)</span><span class="t" style="--w:15.5;--h:2.4;--W:21.7;--H:3.4;--r:-1"><b>pink tua nya</b></span></li>
+      <li class="col"><span class="t formula" style="--w:64.0;--h:6.0;--W:94.0;--H:8.9;--r:-1">|sin(6.5π(v + b)(1 + 0.35u))|<sup>7</sup></span><span class="t" style="--w:19;--h:3;--W:35;--H:5.5;--r:1"><b>urat kelopak</b></span></li>
+      <li class="bare"><span class="t formula" style="--w:23.0;--h:2.8;--W:25.3;--H:3.1;--r:-1">(n · l + 0.18) / 1.18</span></li>
+      <li class="bare"><span class="t formula" style="--w:10.6;--h:2.8;--W:11.6;--H:3.1;--r:3">e<sup>−(v/0.11)²</sup></span></li>
+      <li class="bare"><span class="t formula" style="--w:23.0;--h:2.8;--W:25.3;--H:3.1;--r:2">1.35x − 0.35s</span></li>
+      <li class="bare"><span class="t formula" style="--w:16.7;--h:2.8;--W:18.4;--H:3.1;--r:-3">L = 0.134</span></li>
+      <li class="col"><span class="t formula" style="--w:24.8;--h:3.5;--W:34.7;--H:4.9;--r:-3">Σ sin(2πnu + φ)</span><span class="t" style="--w:19.3;--h:2.4;--W:27.0;--H:3.4;--r:3"><b>pinggir keriting</b></span></li>
+    </ul>
+    <ul class="tiny">
+      <li class="col"><span class="t formula" style="--w:22.0;--h:3.5;--W:30.8;--H:4.9;--r:2">95 ≤ n ≤ 149</span><span class="t" style="--w:22;--h:2.4;--W:30.8;--H:3.4;--r:-2"><b>bintik per kelopak</b></span></li>
+      <li class="col"><span class="t formula" style="--w:21.8;--h:3.5;--W:30.5;--H:4.9;--r:-1">Beta(1.5, 1.9)</span><span class="t" style="--w:17.5;--h:2.4;--W:24.5;--H:3.4;--r:1"><b>letak bintik</b></span></li>
+      <li class="col"><span class="t formula" style="--w:22.0;--h:3.5;--W:30.8;--H:4.9;--r:4">r(1.15 − 0.7u)</span><span class="t" style="--w:21.1;--h:2.4;--W:29.5;--H:3.4;--r:-4"><b>ukuran bintik</b></span></li>
+      <li class="col"><span class="t formula" style="--w:22.0;--h:3.5;--W:30.8;--H:4.9;--r:-2">13 × 6 = 78</span><span class="t" style="--w:19.3;--h:2.4;--W:27.0;--H:3.4;--r:2"><b>jumlah kelopak</b></span></li>
+      <li class="col"><span class="t formula" style="--w:22.0;--h:3.3;--W:30.8;--H:4.6;--r:3">119° → −24°</span><span class="t" style="--w:21.1;--h:2.4;--W:29.5;--H:3.4;--r:-3"><b>ujung nya mekar</b></span></li>
+      <li class="col"><span class="t formula" style="--w:11.5;--h:3.5;--W:16.1;--H:4.9;--r:1">√(1 − v²)</span><span class="t" style="--w:16.3;--h:2.4;--W:22.8;--H:3.4;--r:-1"><b>tangkai bulat</b></span></li>
+    </ul>
+    <ul class="side">
+      <li class="bare"><span class="t formula" style="--w:13.0;--h:2.6;--W:16.2;--H:3.2;--r:-2">cos θ cos φ</span></li>
+      <li class="bare"><span class="t formula" style="--w:11.4;--h:2.6;--W:14.3;--H:3.2;--r:4">0.225L</span></li>
+      <li class="bare"><span class="t formula" style="--w:9.1;--h:2.6;--W:11.4;--H:3.2;--r:-1">2π / 3</span></li>
+      <li class="bare"><span class="t formula" style="--w:8.5;--h:2.6;--W:10.6;--H:3.2;--r:3">EI / s</span></li>
+      <li class="bare"><span class="t formula" style="--w:8.8;--h:2.6;--W:11.1;--H:3.2;--r:2">ρ = 1.2</span></li>
+      <li class="bare"><span class="t formula" style="--w:6.6;--h:2.6;--W:8.3;--H:3.2;--r:-3">n / |n|</span></li>
+      <li class="bare"><span class="t formula" style="--w:8.8;--h:2.6;--W:11.0;--H:3.2;--r:1">T = 6</span></li>
+      <li class="bare"><span class="t formula" style="--w:4.5;--h:2.6;--W:5.6;--H:3.2;--r:-2">c<sup>1.7</sup></span></li>
+    </ul>
+    <div class="lily">
+      <video src="/veryverysecretpage/lily.mp4" poster="/veryverysecretpage/lily.jpg" width="720" height="1280" preload="auto" loop muted playsinline aria-label="buket bunga lily pink, mekar satu2, diiket pita pink"></video>
+      <div class="tag stick col" style="--x:19%;--y:67%">
+        <p class="t" style="--w:27;--h:6">for you</p>
+        <p class="t" style="--w:48;--h:6"><b>(CUMAN BUAT DIA)</b></p>
+      </div>
+    </div>
+    <ul class="side">
+      <li class="bare"><span class="t formula" style="--w:10.3;--h:2.6;--W:12.9;--H:3.2;--r:4">ζ = 0.25</span></li>
+      <li class="bare"><span class="t formula" style="--w:10.3;--h:2.6;--W:12.9;--H:3.2;--r:-1">1 − ¾|v|³</span></li>
+      <li class="bare"><span class="t formula" style="--w:6.8;--h:2.6;--W:8.5;--H:3.2;--r:3">Σ m</span></li>
+      <li class="bare"><span class="t formula" style="--w:7.9;--h:2.6;--W:9.8;--H:3.2;--r:2">f = 1.7</span></li>
+      <li class="bare"><span class="t formula" style="--w:7.4;--h:2.6;--W:9.3;--H:3.2;--r:-3">L / 7</span></li>
+      <li class="bare"><span class="t formula" style="--w:9.5;--h:2.6;--W:11.8;--H:3.2;--r:1">N(0, σ²)</span></li>
+      <li class="bare"><span class="t formula" style="--w:9.1;--h:2.6;--W:11.4;--H:3.2;--r:-2">√(x² + y²)</span></li>
+      <li class="bare"><span class="t formula" style="--w:13.0;--h:2.6;--W:16.2;--H:3.2;--r:4">seed = 11</span></li>
+    </ul>
+    <ul class="tiny">
+      <li class="col"><span class="t formula" style="--w:22.0;--h:3.5;--W:30.8;--H:4.9;--r:-3">3 × 5 = 15</span><span class="t" style="--w:17.1;--h:2.4;--W:23.9;--H:3.4;--r:3"><b>titik per huruf</b></span></li>
+      <li class="col"><span class="t formula" style="--w:11.8;--h:3.5;--W:16.6;--H:4.9;--r:2">(1 − z)³</span><span class="t" style="--w:18.8;--h:2.4;--W:26.3;--H:3.4;--r:-2"><b>cahaya pinggir</b></span></li>
+      <li class="col"><span class="t formula" style="--w:18.6;--h:3.5;--W:26.1;--H:4.9;--r:-1">h sin(cv) / c</span><span class="t" style="--w:20.0;--h:2.4;--W:28.0;--H:3.4;--r:1"><b>kelopak cekung</b></span></li>
+      <li class="col"><span class="t formula" style="--w:11.9;--h:3.5;--W:16.6;--H:4.9;--r:4">e<sup>−(v/0.2)²</sup></span><span class="t" style="--w:14.5;--h:2.4;--W:20.3;--H:3.4;--r:-4"><b>ijo di dalem</b></span></li>
+      <li class="col"><span class="t formula" style="--w:10.5;--h:3.5;--W:14.7;--H:4.9;--r:-2">2ζ / ω</span><span class="t" style="--w:21.3;--h:2.4;--W:29.8;--H:3.4;--r:2"><b>peredam goyang</b></span></li>
+      <li class="col"><span class="t formula" style="--w:22.0;--h:3.5;--W:30.8;--H:4.9;--r:3">Δt = 1/120</span><span class="t" style="--w:18.3;--h:2.4;--W:25.6;--H:3.4;--r:-3"><b>langkah waktu</b></span></li>
+    </ul>
+    <ul class="maths">
+      <li class="col"><span class="t formula" style="--w:95.0;--h:5.4;--W:100.0;--H:5.6;--r:-1">(M + ΔtC + Δt²K) ω' = Mω + Δt(J<sup>T</sup>F − K(θ − θ<sub>r</sub>))</span><span class="t" style="--w:50;--h:3;--W:84;--H:5;--r:1"><b>goyang nya tangkai, daun, kelopak</b></span></li>
+      <li class="bare"><span class="t formula" style="--w:18.4;--h:2.8;--W:20.2;--H:3.1;--r:1">1 − ¼e<sup>−4(p − ¾)</sup></span></li>
+      <li class="bare"><span class="t formula" style="--w:12.9;--h:2.8;--W:14.1;--H:3.1;--r:-2">exp(−½r<sup>2.8</sup>)</span></li>
+      <li class="bare"><span class="t formula" style="--w:23.0;--h:2.2;--W:25.3;--H:2.4;--r:4">max − min > 0.26max</span></li>
+      <li class="bare"><span class="t formula" style="--w:13.5;--h:2.8;--W:14.8;--H:3.1;--r:-1">atan2(y, x)</span></li>
+      <li class="col"><span class="t formula" style="--w:30.0;--h:3.0;--W:42.0;--H:4.3;--r:1">(kolom + 5 × baris) mod 15</span><span class="t" style="--w:25.8;--h:2.4;--W:36.1;--H:3.4;--r:-1"><b>milih huruf ASCII</b></span></li>
+      <li class="col"><span class="t formula" style="--w:30.0;--h:2.8;--W:42.0;--H:3.9;--r:-3">0.30R + 0.59G + 0.11B</span><span class="t" style="--w:15.8;--h:2.4;--W:22.1;--H:3.4;--r:3"><b>terang gelap</b></span></li>
+      <li class="col"><span class="t formula" style="--w:30.0;--h:3.2;--W:42.0;--H:4.4;--r:2">270 × 320 = 86400</span><span class="t" style="--w:18.5;--h:2.4;--W:25.9;--H:3.4;--r:-2"><b>kotak huruf</b></span></li>
+      <li class="col"><span class="t formula" style="--w:34.0;--h:2.7;--W:47.6;--H:3.8;--r:3">326 × 86400 = 28166400</span><span class="t" style="--w:27;--h:2.4;--W:37.8;--H:3.4;--r:2"><b>kotak huruf 1 video</b></span></li>
+      <li class="col"><span class="t formula" style="--w:28.0;--h:4.7;--W:58.0;--H:9.8;--r:3">F = ½ρCA|v|v</span><span class="t" style="--w:9;--h:3;--W:17;--H:5.5;--r:-3"><b>angin</b></span></li>
+      <li class="col"><span class="t formula" style="--w:30.0;--h:4.8;--W:62.0;--H:10.0;--r:-2">F = 0.8(R − d)</span><span class="t" style="--w:31;--h:3;--W:56;--H:5.5;--r:2"><b>bunga saling senggol</b></span></li>
+      <li class="bare"><span class="t formula" style="--w:23.0;--h:2.8;--W:25.3;--H:3.1;--r:3">16.3 × 20 = 326</span></li>
+      <li class="bare"><span class="t formula" style="--w:21.2;--h:2.8;--W:23.3;--H:3.1;--r:2">θ' = θ + Δtω'</span></li>
+      <li class="bare"><span class="t formula" style="--w:18.0;--h:2.8;--W:19.8;--H:3.1;--r:-3">0.3 + 0.7a</span></li>
+      <li class="bare"><span class="t formula" style="--w:17.2;--h:2.8;--W:18.9;--H:3.1;--r:1">U(0.95, 1.06)</span></li>
+      <li class="col"><span class="t formula" style="--w:25.5;--h:3.5;--W:35.7;--H:4.9;--r:-1">1 / (1 + (f/0.35)²)<sup>5/6</sup></span><span class="t" style="--w:13.7;--h:2.4;--W:19.2;--H:3.4;--r:1"><b>angin acak</b></span></li>
+      <li class="col"><span class="t formula" style="--w:23.5;--h:3.5;--W:32.9;--H:4.9;--r:4">liliumstargazer</span><span class="t" style="--w:24.9;--h:2.4;--W:34.9;--H:3.4;--r:-4"><b>kelopak = huruf2 ini</b></span></li>
+      <li class="col"><span class="t formula" style="--w:27.3;--h:3.5;--W:38.3;--H:4.9;--r:-2">0.42s<sup>26</sup> + 0.14s<sup>5</sup></span><span class="t" style="--w:11.4;--h:2.4;--W:16.0;--H:3.4;--r:2"><b>kilau pita</b></span></li>
+      <li class="col"><span class="t formula" style="--w:30.0;--h:3.3;--W:42.0;--H:4.7;--r:3">ω² = 12.36EI / mL³</span><span class="t" style="--w:17.4;--h:2.4;--W:24.4;--H:3.4;--r:-3"><b>lentur tangkai</b></span></li>
+      <li class="col"><span class="t formula" style="--w:56.0;--h:8.8;--W:88.0;--H:13.8;--r:2">lim<sub>t→∞</sub> g(t) = ∞</span><span class="t" style="--w:56;--h:3.2;--W:92;--H:5.5;--r:-2"><b>jatuh ke DIA. selamanya. makin dalem</b></span></li>
+    </ul>
+  </section>
+
 </main>
 
 <script>
@@ -515,25 +636,33 @@
 
   // redraw text as a small image so css can squash it like a corner drag in paint
   for (const el of document.querySelectorAll('.t')) {
-    const font = `bold ${el.dataset.res ?? 52}px Arial, Helvetica, sans-serif`
+    const formula = el.classList.contains('formula')
     const canvas = document.createElement('canvas')
     const ctx = canvas.getContext('2d')
-    ctx.font = font
     const wonk = Number(el.dataset.wonk ?? 0) // how many pixels a letter may hop
     const letters = [...el.childNodes].flatMap(node => {
       const color = getComputedStyle(node.nodeType === Node.ELEMENT_NODE ? node : el).color
-      return [...node.textContent].map(text => ({ text, color, size: ctx.measureText(text) }))
+      const lift = { SUP: 20, SUB: -12 }[node.nodeName] ?? 0
+      // like an old maths book: single letters lean, numbers and words like sin stay upright
+      const parts = formula ? node.textContent.split(/([A-Z]?[a-z]{3,}|[\P{L}ΣΔ]+)/u) : [node.textContent]
+      return parts.flatMap((part, i) => {
+        const font = formula
+          ? `${i % 2 ? '' : 'italic '}${lift ? 34 : 52}px "Times New Roman", Times, serif`
+          : `bold ${el.dataset.res ?? 52}px Arial, Helvetica, sans-serif`
+        ctx.font = font
+        return [...part].map(text => ({ text, color, font, lift, size: ctx.measureText(text) }))
+      })
     })
-    const up = Math.max(...letters.map(letter => letter.size.actualBoundingBoxAscent))
-    const down = Math.max(...letters.map(letter => letter.size.actualBoundingBoxDescent))
-    canvas.width = Math.ceil(letters.reduce((sum, letter) => sum + letter.size.width, 0)) + 2
+    const up = Math.max(...letters.map(letter => letter.size.actualBoundingBoxAscent + letter.lift))
+    const down = Math.max(...letters.map(letter => letter.size.actualBoundingBoxDescent - letter.lift))
+    canvas.width = Math.ceil(letters.reduce((sum, letter) => sum + letter.size.width, 0)) + (formula ? 8 : 2)
     canvas.height = Math.ceil(up + down) + 2 + 2 * wonk
-    ctx.font = font // resizing a canvas resets its font
     let x = 1
     for (const letter of letters) {
       const hop = (Math.random() * 2 - 1) * wonk
       const tilt = hop * .02
-      ctx.setTransform(Math.cos(tilt), Math.sin(tilt), -Math.sin(tilt), Math.cos(tilt), x, up + 1 + wonk + hop)
+      ctx.setTransform(Math.cos(tilt), Math.sin(tilt), -Math.sin(tilt), Math.cos(tilt), x, up + 1 + wonk + hop - letter.lift)
+      ctx.font = letter.font
       ctx.fillStyle = letter.color
       ctx.fillText(letter.text, 0, 0)
       x += letter.size.width
@@ -550,6 +679,15 @@
     drop.style.cssText = `left:${Math.random() * 95}%;--y:${Math.random() * 95}%;animation-delay:${-Math.random() * 6}s`
     document.querySelector('.rain').append(drop)
   }
+
+  // start blooming when the lily is on screen, then loop. a play button shows instead if motion is unwanted or the phone blocks autoplay
+  const lily = document.querySelector('.lily video')
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) lily.controls = true
+  else new IntersectionObserver(([entry], watcher) => {
+    if (!entry.isIntersecting) return
+    watcher.disconnect()
+    lily.play().catch(() => { lily.controls = true })
+  }, { threshold: .5 }).observe(lily)
 </script>
 </body>
 </html>
